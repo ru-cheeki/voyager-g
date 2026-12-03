@@ -1,6 +1,7 @@
 # Voyager — the 3D star map (scenes/star_map/star_map_3d.tscn), used for galaxies made in 3D (Galaxy.is_3d(); older
 # flat saves keep the 2D view, star_map_view.gd). The galaxy is a thick disc: each known system is a star_light scene
-# (a flickering light with its markers) at its place in space, joined by hyperlanes; thin lines drop from every star to
+# (a flickering light with its markers) at its place in space, joined by hyperlanes. Height lines (a toggle in the
+# corner, off by default, remembered in the settings) drop from every star to
 # the galactic plane, so you can see how far above or below it lies. Same API as the 2D view: picked(id), selected,
 # center_on(id).
 # Drag to pan, right-drag (or Shift+drag) to turn the view, wheel or pinch to zoom, click a star to select it.
@@ -50,6 +51,11 @@ func _ready() -> void:
 	_lines_mat.vertex_color_use_as_albedo = true
 	_lines_mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	_backdrop()
+	%HeightLines.button_pressed = UI.cfg.get_value("map", "height_lines", false)
+	%HeightLines.toggled.connect(func(on):
+		UI.cfg.set_value("map", "height_lines", on)
+		UI.save_cfg()
+		_dirty = true)
 	UI.redraw.connect(func(): _dirty = true)
 	visibility_changed.connect(func(): _dirty = true)
 	%Hint.text = "drag to pan · right-drag or Shift+drag to turn · wheel to zoom · click a star"
@@ -114,9 +120,9 @@ func _lines() -> void:
 			if not Missions.known(n) and not s.explored: continue
 			var o: Dictionary = G.systems[n]
 			seg.call(world(s), world(o), Color(0.55, 0.46, 0.33, 0.55) if s.explored and o.explored else Color(0.35, 0.3, 0.24, 0.35))
-	# drop lines to the galactic plane, with a little cross where they meet it
+	# height lines down to the galactic plane, with a little cross where they meet it (when switched on)
 	for s in G.systems:
-		if not Missions.known(s.id): continue
+		if not %HeightLines.button_pressed or not Missions.known(s.id): continue
 		var p := world(s)
 		var b := Vector3(p.x, 0, p.z)
 		var c := Color(0.45, 0.4, 0.5, 0.22)

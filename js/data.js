@@ -598,7 +598,7 @@ DATA.tutorial = [
     screen: 'map', target: '#mapcanvas', title: 'The Star Map',
     text: 'Your home system has bright brackets around it. Drag to look around; scroll or pinch to zoom. The buttons on the right zoom, jump home (⌂) and centre on the selected system; the minimap in the corner shows all you have charted.<br><br>A <b>?</b> is a system no one has charted. The galaxy has no edge: it grows as you explore.',
     // Godot port, 3D galaxy (the browser game ignores this)
-    text3d: 'Your home system has bright rings around it. The galaxy is a thick disc: stars lie above and below each other, and a thin line drops from each to the galactic plane. Drag to move, right-drag (or Shift+drag) to turn the view, scroll or pinch to zoom. Every star is a light of its own colour; big stars pulse slowly, small ones twinkle.<br><br>A <b>?</b> is a system no one has charted. The galaxy has no edge: it grows as you explore.'
+    text3d: 'Your home system has bright rings around it. The galaxy is a thick disc: stars lie above and below each other (switch on <b>Height lines</b>, top right, to see how far). Drag to move, right-drag (or Shift+drag) to turn the view, scroll or pinch to zoom. Every star is a light of its own colour; big stars pulse slowly, small ones twinkle. The specks around a charted star are its planets.<br><br>A <b>?</b> is a system no one has charted. The galaxy has no edge: it grows as you explore.'
   },
   {
     screen: 'map', prepare: 'uncharted', target: '.mapscreen .side', title: 'Explore and expand',

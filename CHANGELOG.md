@@ -4,6 +4,11 @@ Versions: MINOR for new features, PATCH for fixes and tweaks. The version shown 
 
 
 
+## 0.118.1 — 2026-12-03
+- **3D star map: height lines can be switched off, and are off by default.** The lines from every star down to the galactic plane looked like hyperlanes to new systems. A **Height lines** toggle in the map's top-right corner shows them; the choice is remembered.
+- **One dust grain per planet**: each charted star's light now falls on as many grains as the system has planets, on their orbits (hot worlds close, frozen ones far out) and sized by planet size, instead of a cloud of 28 that looked like planets.
+- The tutorial's 3D Star Map text mentions both.
+
 ## 0.118.0 — 2026-12-03
 - **Godot port: a three-dimensional galaxy.** New games make the galaxy a thick disc: systems lie up to 140 units above or below the galactic plane (`DATA.galaxy.depth`), and distances, danger and hyperlanes are measured in 3D. So that the map isn't sparser to travel, extra lanes reach a little farther in 3D (`extraLane3d`: 130 instead of 95; ~2.9 lanes per system and ~9 jumps to an alien home, as in a flat galaxy, over 20 generated galaxies each), and lanes may not pass within 14 units of each other (`laneClearance`) instead of not crossing.
 - **The 3D star map** (`scenes/star_map/star_map_3d.tscn`): every star is a light source in its class colour (an OmniLight3D) that lights the dust around it, with a glowing core and halo, and it **flickers by its size**: dwarfs twinkle fast, giants breathe slowly and deeply, hypergiants heave; pulsars blink, black holes glow faintly. Hyperlanes, routes, owner rings, guards, trading posts, threats and the selection are drawn as on the 2D map, and a thin line drops from every star to the galactic plane to show its height. Drag to move, right-drag or Shift+drag to turn, wheel or pinch to zoom, click a star to select it.

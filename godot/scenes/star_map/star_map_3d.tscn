@@ -49,3 +49,17 @@ offset_right = 600.0
 grow_vertical = 0
 mouse_filter = 2
 theme_type_variation = &"SmallDimLabel"
+
+[node name="HeightLines" type="Button" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+text = "¦ Height lines"
+toggle_mode = true
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -170.0
+offset_top = 8.0
+offset_right = -8.0
+grow_horizontal = 0
+tooltip_text = "Lines from every star down to the galactic plane, to show how far above or below it lies"
+focus_mode = 0

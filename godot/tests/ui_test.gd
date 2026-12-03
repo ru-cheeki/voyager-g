@@ -111,6 +111,11 @@ func _ready() -> void:
 	await get_tree().process_frame
 	await get_tree().process_frame
 	assert(ui.find_child("Map3D", true, false).visible and not ui.find_child("Map", true, false).visible)
+	var hl: Button = ui.find_child("Map3D", true, false).get_node("%HeightLines")
+	for on in [true, false]:
+		hl.button_pressed = on
+		await get_tree().process_frame
+		assert(UI.cfg.get_value("map", "height_lines") == on)
 	State.G.galaxy.erase("depth")
 	for s in State.G.systems: s.erase("z")
 	State.save()

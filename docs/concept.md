@@ -63,7 +63,8 @@ gacha-like shipyard, and fleets fight turn-based card battles.
 - **3D galaxy (Godot port):** new games make the galaxy a disc 280 units thick (`DATA.galaxy.depth`: systems lie up to
   140 above or below the plane). Distances, danger and lanes are measured in 3D; extra lanes reach 130 units
   (`extraLane3d`, so a system has about as many lanes as in a flat galaxy: ~2.9) and may not pass within 14 units of
-  another lane (`laneClearance`). The map is drawn in 3D: every star is a light that flickers by its size. Saves with a
+  another lane (`laneClearance`). The map is drawn in 3D: every star is a light that flickers by its size, lighting one dust grain per planet; height
+  lines down to the galactic plane can be switched on. Saves with a
   flat galaxy keep it and its 2D map. The browser game's galaxy stays flat.
 - A **Red Hypergiant** is placed 2–3 jumps from home at the start, for show; it never appears at random.
 

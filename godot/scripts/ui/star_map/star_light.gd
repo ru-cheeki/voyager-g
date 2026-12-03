@@ -7,7 +7,6 @@ extends Node3D
 
 # Flicker by star size (DATA.starClasses[].size, 1–4): [cycles per second, depth].
 const FLICKER := {1: [4.5, 0.32], 2: [2.2, 0.2], 3: [0.9, 0.24], 4: [0.3, 0.38]}
-const DUST := 28
 
 var sys_id := -1
 var sys_name := ""
@@ -115,10 +114,13 @@ func show_system(s: Dictionary, owner_col: Color) -> void:
 	_freq = f[0] * rnd.randf_range(0.8, 1.25)
 	_amp = f[1]
 	if _kind == "pulsar": _freq = 2.6
-	_dust(rnd, %Light.omni_range)
+	_dust(s, rnd, %Light.omni_range)
 
-# A loose cloud of dust grains in the light's reach, flattened towards the star's own plane.
-func _dust(rnd: RandomNumberGenerator, reach: float) -> void:
+# One grain of dust per planet, on its orbit: hot worlds close to the star, frozen ones far out, all near the star's
+# own plane. A grain's size follows its planet's size class.
+const GRAIN := {"dwarf": 0.7, "average": 1.0, "large": 1.25, "giant": 1.7}
+
+func _dust(s: Dictionary, rnd: RandomNumberGenerator, reach: float) -> void:
 	if not _dust_mesh:
 		_dust_mesh = SphereMesh.new()
 		_dust_mesh.radius = 0.022
@@ -129,14 +131,17 @@ func _dust(rnd: RandomNumberGenerator, reach: float) -> void:
 		_dust_mat.albedo_color = Color("#a89880")
 		_dust_mat.roughness = 1.0
 		_dust_mesh.material = _dust_mat
+	var n: int = s.planets.size()
 	var mm := MultiMesh.new()
 	mm.transform_format = MultiMesh.TRANSFORM_3D
 	mm.mesh = _dust_mesh
-	mm.instance_count = DUST
-	for i in DUST:
-		var dir := Vector3(rnd.randf_range(-1, 1), rnd.randf_range(-0.35, 0.35), rnd.randf_range(-1, 1)).normalized()
-		var p := dir * rnd.randf_range(0.4, reach * 0.6)
-		mm.set_instance_transform(i, Transform3D(Basis().scaled(Vector3.ONE * rnd.randf_range(0.5, 1.6)), p))
+	mm.instance_count = n
+	for i in n:
+		var p: Dictionary = s.planets[i]
+		var orbit: float = 0.45 + (i + 0.5) / maxf(1.0, n) * reach * 0.55
+		var ang := rnd.randf() * TAU
+		var pos := Vector3(cos(ang) * orbit, rnd.randf_range(-0.06, 0.06) * orbit, sin(ang) * orbit)
+		mm.set_instance_transform(i, Transform3D(Basis().scaled(Vector3.ONE * GRAIN.get(p.size, 1.0)), pos))
 	%Dust.multimesh = mm
 
 func flicker(t: float, selected: bool) -> void:
