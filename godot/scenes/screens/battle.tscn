@@ -1,0 +1,177 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/screens/battle.gd" id="1"]
+
+[node name="Battle" type="VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 8
+script = ExtResource("1")
+
+[node name="NoBattle" type="VBoxContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="NoTitle" type="Label" parent="NoBattle"]
+layout_mode = 2
+text = "No battle"
+theme_type_variation = &"TitleLabel"
+
+[node name="NoHint" type="Label" parent="NoBattle"]
+layout_mode = 2
+text = "Attack a guarded or enemy system from the Star Map. Raids on your systems come here too."
+theme_type_variation = &"DimLabel"
+
+[node name="Reports" type="VBoxContainer" parent="NoBattle"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="Setup" type="VBoxContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="SetupTitle" type="Label" parent="Setup"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"TitleLabel"
+
+[node name="SetupInfo" type="Label" parent="Setup"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"BadLabel"
+
+[node name="SetupShips" type="HFlowContainer" parent="Setup"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="SetupDefenses" type="Label" parent="Setup"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="ChooseHead" type="Label" parent="Setup"]
+layout_mode = 2
+text = "Choose a fleet to defend"
+theme_type_variation = &"HeadLabel"
+
+[node name="SetupFleets" type="VBoxContainer" parent="Setup"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="NoFleet" type="Label" parent="Setup"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "No fleet is at home."
+theme_type_variation = &"DimLabel"
+
+[node name="DefendNone" type="Button" parent="Setup"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Don't defend"
+focus_mode = 0
+
+[node name="Fight" type="VBoxContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 6
+
+[node name="Head" type="HBoxContainer" parent="Fight"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="FightTitle" type="Label" parent="Fight/Head"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"TitleLabel"
+
+[node name="Round" type="Label" parent="Fight/Head"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"DimLabel"
+
+[node name="Spacer" type="Control" parent="Fight/Head"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Power" type="Label" parent="Fight/Head"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"DimLabel"
+
+[node name="Queue" type="Label" parent="Fight/Head"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"WarnLabel"
+
+[node name="EnemyRow" type="HBoxContainer" parent="Fight"]
+unique_name_in_owner = true
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 6
+
+[node name="Separator" type="HSeparator" parent="Fight"]
+layout_mode = 2
+
+[node name="PlayerRow" type="HBoxContainer" parent="Fight"]
+unique_name_in_owner = true
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 6
+
+[node name="Controls" type="PanelContainer" parent="Fight"]
+layout_mode = 2
+
+[node name="Column" type="VBoxContainer" parent="Fight/Controls"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="Status" type="Label" parent="Fight/Controls/Column"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"WarnLabel"
+theme_override_font_sizes/font_size = 22
+
+[node name="Actions" type="HFlowContainer" parent="Fight/Controls/Column"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Over" type="VBoxContainer" parent="Fight/Controls/Column"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="Result" type="Label" parent="Fight/Controls/Column/Over"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+
+[node name="Maint" type="Label" parent="Fight/Controls/Column/Over"]
+unique_name_in_owner = true
+layout_mode = 2
+autowrap_mode = 3
+theme_type_variation = &"DimLabel"
+custom_minimum_size = Vector2(120, 0)
+
+[node name="Continue" type="Button" parent="Fight/Controls/Column/Over"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Continue"
+focus_mode = 0
+
+[node name="LogCard" type="PanelContainer" parent="Fight"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="LogScroll" type="ScrollContainer" parent="Fight/LogCard"]
+unique_name_in_owner = true
+layout_mode = 2
+horizontal_scroll_mode = 0
+
+[node name="Log" type="VBoxContainer" parent="Fight/LogCard/LogScroll"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 1

@@ -32,13 +32,22 @@ which writes `godot/data/data.json`, the file the Godot game loads (functions ar
 ## Layout
 
 ```
-project.godot          settings and the autoloads (one per JS module, in load order)
-scenes/main.tscn       the game window
+project.godot          settings, the theme and the autoloads (one per JS module, in load order, then UI)
+theme/voyager.tres     the look: fonts (VT323 with the icon font as fallback), buttons, panels, card/label/bar styles
+scenes/main.tscn       the game window: top bar, navigation, the screens, toasts, tutorial, dialogs
+scenes/shell/          top bar (and its stat chip), navigation, toasts, tutorial panel, dialog layer
+scenes/screens/        one scene per screen; the Hangar's tabs in screens/hangar/
+scenes/star_map/       the Star Map screen, its galaxy view (custom-drawn) and the system panel
+scenes/dialogs/        dialog contents: difficulty, commander, new ship, ship details, battle report, game over, …
+scenes/components/     repeated pieces the screens fill in: planet, colony, building, tech, fleet, ship, battle unit,
+                       trading post, officer, achievement, log row …
 scripts/core/          the rules, ported from js/: db (loads data.json), util, log, audio, planets, state,
                        officers, galaxy, colonies, economy, research, ships, missions, explore, trade,
                        achievements, battle, ai, game (turn loop, battle ticker, autosave)
-scripts/ui/            the UI: main (window, top bar, navigation, dialogs, tutorial), screens, hangar,
-                       battle_view, starmap (custom-drawn map), art (procedural pixel art), kit (helpers)
+scripts/ui/            main.gd (starts the game), ui.gd (autoload UI: open screen, selection, dialogs, toasts),
+                       game_flow.gd (start of a game, game over, reports), art.gd (procedural pixel art),
+                       kit.gd / txt.gd (small node and text helpers), and one script per scene in folders that
+                       mirror scenes/ (shell, screens, star_map, dialogs, components)
 assets/ships/          the grey ship sprite templates (recoloured per faction at runtime)
 assets/sfx/            recorded sound effects
 assets/fonts/          VT323 and Silkscreen (OFL) and an icon subset of GNU Unifont (see assets/fonts/README.md)
@@ -46,7 +55,9 @@ data/data.json         game content, generated from js/data.js
 tests/                 headless tests (below)
 ```
 
-The game state `G` is the same dictionary shape as the JS game's, so the GDScript reads like the JS it came from: `G.res.metal`, `D.buildings[key].cost`. The UI rebuilds the current screen whenever `Game.changed` fires.
+The game state `G` is the same dictionary shape as the JS game's, so the GDScript reads like the JS it came from: `G.res.metal`, `D.buildings[key].cost`.
+
+**How the UI fits together.** Every screen is a child of `ScreenHost` in `main.tscn`, named after its id (`overview`, `map`, `fleets` …); `UI.go("map")` shows one. When the game changes (`Game.changed`), `UI` emits `redraw` once per frame, and the open screen's `refresh()` updates its nodes from `G`. The fixed parts of a screen live in its scene and are reached by unique name (`%Name`); lists are filled with component scenes (`show_…()` sets one up). Dialogs are content scenes with a small `open()` (`ShipDialog.open(id)`), shown by the dialog layer. To restyle, edit the theme; to rearrange a screen, edit its scene in the editor.
 
 ## Tests
 

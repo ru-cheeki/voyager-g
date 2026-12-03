@@ -1,23 +1,40 @@
-# UI smoke test: opens the game window, plays a crude game and builds every screen, tab and dialog on the way.
-#   godot --headless --path godot res://tests/ui_test.tscn -- 40
+# UI smoke test: loads every scene, then opens the game window, plays a crude game and shows every screen, tab and
+# dialog on the way.   godot --headless --path godot res://tests/ui_test.tscn -- 40
 extends Node
+
+func _scenes(dir: String, out: Array) -> void:
+	for f in DirAccess.get_files_at(dir):
+		if f.ends_with(".tscn"): out.append(dir + "/" + f)
+	for d in DirAccess.get_directories_at(dir): _scenes(dir + "/" + d, out)
 
 func _ready() -> void:
 	var n := 40
 	var args := OS.get_cmdline_user_args()
 	if args.size(): n = int(args[0])
 	State.slot = "test"
+	UI.cfg.set_value("tutorial", "done", true)
 	var ui = load("res://scenes/main.tscn").instantiate()
-	ui.cfg.set_value("tutorial", "done", true)
 	add_child(ui)
 	await get_tree().process_frame
-	ui.close_modal()
+	UI.close_modal()
 	Game.new_game()
 	State.set_difficulty("commander")
 	State.G.commander = {"name": "Test", "face": Officers.face()}
-	for k in ui.D.tutorial.size(): ui.tutorial(k)
-	ui._end_tutorial()
-	ui.close_modal()
+	# every scene loads and instantiates
+	var all := []
+	_scenes("res://scenes", all)
+	for p in all:
+		var s = load(p)
+		if not s: push_error("can't load " + p)
+		else: s.instantiate().free()
+	print("scenes ok: ", all.size())
+	for k in DB.D.tutorial.size(): UI.tutorial.show_step(k)
+	UI.tutorial.finish()
+	UI.close_modal()
+	DifficultyDialog.open()
+	UI.close_modal()
+	CommanderDialog.open()
+	UI.close_modal()
 	var G: Dictionary = State.G
 	for i in n:
 		for s in G.systems:
@@ -30,54 +47,52 @@ func _ready() -> void:
 			if b and b.why == "": Colonies.build(b.ref, b.layer, k)
 		if G.res.metal > 300:
 			var sh = Ships.build(["S", "M", "L"][randi() % 3])
-			if sh and i % 7 == 0: ui.screens.hangar.splash(sh)
+			if sh and i % 7 == 0: NewShipDialog.open(sh)
 		for s in G.systems:
 			if s.explored and s.get("guard") and s.guard.owner == "pirate":
 				for f in Ships.idle_fleets():
 					if Missions.blocker(f.id, "attack", s.id) == "": Missions.launch(f.id, "attack", s.id)
 		for scr in ["overview", "map", "colonies", "buildings", "research", "fleets", "battle", "trade", "stats", "achievements", "log", "settings"]:
-			ui.go(scr)
+			UI.go(scr)
 			await get_tree().process_frame
 		for t in ["yard", "fleets", "armory", "officers", "scrap", "grave"]:
-			ui.sel.hangarTab = t
-			ui.go("fleets")
+			UI.sel.hangarTab = t
+			UI.go("fleets")
 			await get_tree().process_frame
 		for s in G.systems.slice(0, 12):
-			ui.sel.map = s.id
-			ui.go("map")
+			UI.go("map", s.id)
 			await get_tree().process_frame
 		if Colonies.player_planets().size():
 			var sp = Colonies.player_planets()[0]
-			ui.sel.colony = Colonies.ref(sp.s, sp.p)
-			ui.go("buildings")
+			UI.sel.colony = Colonies.ref(sp.s, sp.p)
+			UI.go("buildings")
 			await get_tree().process_frame
-			ui.sel.colony = ""
-			ui.screens.placements_modal("mine")
-			ui.close_modal()
+			UI.sel.colony = ""
+			PlacementsDialog.open("mine")
+			UI.close_modal()
 		if G.ships.size():
-			ui.screens.hangar.details(G.ships.keys()[0])
+			ShipDialog.open(G.ships.keys()[0])
 			await get_tree().process_frame
-			ui.close_modal()
+			UI.close_modal()
 		var guard := 0
 		while G.get("battle") and guard < 30:
 			guard += 1
-			ui.go("battle")
+			UI.go("battle")
 			await get_tree().process_frame
 			if G.battle.phase == "setup":
 				var fl := Ships.idle_fleets()
 				Battle.defend_with(fl[0].id if fl.size() else null)
 			elif G.battle.phase == "fight":
-				if Battle.waiting():
-					Battle.act(0)
-				else:
-					Battle.step()
+				if Battle.waiting(): Battle.act(0)
+				else: Battle.step()
 				if guard > 10: Battle.resolve()
 			elif G.battle.phase == "over":
 				Battle.close()
 			Game.changed.emit()
-		ui.close_modal()
+		UI.close_modal()
 		Game.end_cycle()
-		ui.close_modal()
+		await get_tree().process_frame
+		UI.close_modal()
 		if G.over: break
 	print("UI test done: cycle %d, %d ships, %d colonies, over=%s" % [G.cycle, G.ships.size(), Colonies.player_planets().size(), G.over])
 	get_tree().quit()

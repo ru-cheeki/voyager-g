@@ -1,0 +1,83 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/components/ship_row.gd" id="1"]
+
+[node name="ShipRow" type="PanelContainer"]
+theme_type_variation = &"Card2"
+script = ExtResource("1")
+
+[node name="Row" type="HBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Lane" type="Label" parent="Row"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"DimLabel"
+
+[node name="Icon" type="TextureRect" parent="Row"]
+unique_name_in_owner = true
+layout_mode = 2
+texture_filter = 1
+expand_mode = 1
+stretch_mode = 5
+custom_minimum_size = Vector2(64, 48)
+
+[node name="Info" type="VBoxContainer" parent="Row"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 0
+
+[node name="Title" type="RichTextLabel" parent="Row/Info"]
+unique_name_in_owner = true
+layout_mode = 2
+bbcode_enabled = true
+fit_content = true
+scroll_active = false
+autowrap_mode = 3
+mouse_filter = 1
+size_flags_horizontal = 3
+
+[node name="Stats" type="RichTextLabel" parent="Row/Info"]
+unique_name_in_owner = true
+layout_mode = 2
+bbcode_enabled = true
+fit_content = true
+scroll_active = false
+autowrap_mode = 3
+mouse_filter = 1
+size_flags_horizontal = 3
+
+[node name="Up" type="Button" parent="Row"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "▲"
+focus_mode = 0
+
+[node name="Down" type="Button" parent="Row"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "▼"
+focus_mode = 0
+
+[node name="ToHangar" type="Button" parent="Row"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "To hangar"
+focus_mode = 0
+
+[node name="AddTo" type="OptionButton" parent="Row"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="NewFleet" type="Button" parent="Row"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "New fleet"
+focus_mode = 0
+
+[node name="Details" type="Button" parent="Row"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Details"
+focus_mode = 0

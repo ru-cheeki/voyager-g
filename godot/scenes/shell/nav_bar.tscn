@@ -1,0 +1,92 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/shell/nav_bar.gd" id="1"]
+
+[node name="NavBar" type="PanelContainer"]
+theme_type_variation = &"BarPanel"
+script = ExtResource("1")
+
+[node name="Column" type="VBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 3
+custom_minimum_size = Vector2(150, 0)
+
+[node name="overview" type="Button" parent="Column"]
+layout_mode = 2
+text = "☰  Overview"
+alignment = 0
+focus_mode = 0
+
+[node name="map" type="Button" parent="Column"]
+layout_mode = 2
+text = "✦  Star Map"
+alignment = 0
+focus_mode = 0
+
+[node name="colonies" type="Button" parent="Column"]
+layout_mode = 2
+text = "⌂  Colonies"
+alignment = 0
+focus_mode = 0
+
+[node name="buildings" type="Button" parent="Column"]
+layout_mode = 2
+text = "⚒  Buildings"
+alignment = 0
+focus_mode = 0
+
+[node name="research" type="Button" parent="Column"]
+layout_mode = 2
+text = "⚗  Research"
+alignment = 0
+focus_mode = 0
+
+[node name="fleets" type="Button" parent="Column"]
+layout_mode = 2
+text = "➤  Hangar"
+alignment = 0
+focus_mode = 0
+
+[node name="battle" type="Button" parent="Column"]
+layout_mode = 2
+text = "⚔  Battle"
+alignment = 0
+focus_mode = 0
+
+[node name="trade" type="Button" parent="Column"]
+layout_mode = 2
+text = "⚖  Trade"
+alignment = 0
+focus_mode = 0
+
+[node name="stats" type="Button" parent="Column"]
+layout_mode = 2
+text = "▤  Statistics"
+alignment = 0
+focus_mode = 0
+
+[node name="achievements" type="Button" parent="Column"]
+layout_mode = 2
+text = "★  Achievements"
+alignment = 0
+focus_mode = 0
+
+[node name="log" type="Button" parent="Column"]
+layout_mode = 2
+text = "✎  Chronicle"
+alignment = 0
+focus_mode = 0
+
+[node name="settings" type="Button" parent="Column"]
+layout_mode = 2
+text = "⚙  Settings"
+alignment = 0
+focus_mode = 0
+
+[node name="Separator" type="HSeparator" parent="Column"]
+layout_mode = 2
+
+[node name="Threats" type="VBoxContainer" parent="Column"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 2

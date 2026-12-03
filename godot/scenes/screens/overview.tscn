@@ -1,0 +1,200 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/screens/overview.gd" id="1"]
+
+[node name="Overview" type="ScrollContainer"]
+layout_mode = 2
+horizontal_scroll_mode = 0
+script = ExtResource("1")
+
+[node name="Page" type="VBoxContainer" parent="."]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[node name="Head" type="HBoxContainer" parent="Page"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Portrait" type="TextureRect" parent="Page/Head"]
+unique_name_in_owner = true
+layout_mode = 2
+texture_filter = 1
+expand_mode = 1
+stretch_mode = 5
+custom_minimum_size = Vector2(120, 108)
+
+[node name="Commander" type="VBoxContainer" parent="Page/Head"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="Rank" type="Label" parent="Page/Head/Commander"]
+layout_mode = 2
+text = "Commander"
+theme_type_variation = &"DimLabel"
+
+[node name="CmdName" type="Label" parent="Page/Head/Commander"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"TitleLabel"
+theme_override_font_sizes/font_size = 30
+
+[node name="CmdInfo" type="Label" parent="Page/Head/Commander"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"DimLabel"
+
+[node name="Fallback" type="Label" parent="Page/Head"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "The Last Covenant"
+theme_type_variation = &"TitleLabel"
+
+[node name="Grid" type="GridContainer" parent="Page"]
+layout_mode = 2
+columns = 2
+theme_override_constants/h_separation = 10
+theme_override_constants/v_separation = 10
+
+[node name="Empire" type="PanelContainer" parent="Page/Grid"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Column" type="VBoxContainer" parent="Page/Grid/Empire"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="Head" type="Label" parent="Page/Grid/Empire/Column"]
+layout_mode = 2
+text = "Empire"
+theme_type_variation = &"HeadLabel"
+
+[node name="EmpireLines" type="VBoxContainer" parent="Page/Grid/Empire/Column"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="Research" type="PanelContainer" parent="Page/Grid"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Column" type="VBoxContainer" parent="Page/Grid/Research"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="Head" type="Label" parent="Page/Grid/Research/Column"]
+layout_mode = 2
+text = "Research"
+theme_type_variation = &"HeadLabel"
+
+[node name="ResName" type="Label" parent="Page/Grid/Research/Column"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="ResBar" type="ProgressBar" parent="Page/Grid/Research/Column"]
+unique_name_in_owner = true
+layout_mode = 2
+show_percentage = false
+theme_type_variation = &"ResearchBar"
+custom_minimum_size = Vector2(260, 10)
+
+[node name="ResNums" type="Label" parent="Page/Grid/Research/Column"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"DimLabel"
+
+[node name="ResNone" type="Label" parent="Page/Grid/Research/Column"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "No project. Pick one in Research."
+theme_type_variation = &"WarnLabel"
+
+[node name="OpenResearch" type="Button" parent="Page/Grid/Research/Column"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Open Research"
+focus_mode = 0
+
+[node name="Threats" type="PanelContainer" parent="Page/Grid"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Column" type="VBoxContainer" parent="Page/Grid/Threats"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="Head" type="Label" parent="Page/Grid/Threats/Column"]
+layout_mode = 2
+text = "Threats"
+theme_type_variation = &"HeadLabel"
+
+[node name="ThreatLines" type="VBoxContainer" parent="Page/Grid/Threats/Column"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="RaidRule" type="RichTextLabel" parent="Page/Grid/Threats/Column"]
+unique_name_in_owner = true
+layout_mode = 2
+bbcode_enabled = true
+fit_content = true
+scroll_active = false
+autowrap_mode = 3
+mouse_filter = 1
+size_flags_horizontal = 3
+
+[node name="Missions" type="PanelContainer" parent="Page/Grid"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Column" type="VBoxContainer" parent="Page/Grid/Missions"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="Head" type="Label" parent="Page/Grid/Missions/Column"]
+layout_mode = 2
+text = "Under way"
+theme_type_variation = &"HeadLabel"
+
+[node name="MissionLines" type="VBoxContainer" parent="Page/Grid/Missions/Column"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="Reports" type="PanelContainer" parent="Page"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Column" type="VBoxContainer" parent="Page/Reports"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="Head" type="Label" parent="Page/Reports/Column"]
+layout_mode = 2
+text = "Battle reports"
+theme_type_variation = &"HeadLabel"
+
+[node name="ReportLines" type="VBoxContainer" parent="Page/Reports/Column"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="Latest" type="PanelContainer" parent="Page"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Column" type="VBoxContainer" parent="Page/Latest"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="Head" type="Label" parent="Page/Latest/Column"]
+layout_mode = 2
+text = "Latest"
+theme_type_variation = &"HeadLabel"
+
+[node name="LogLines" type="VBoxContainer" parent="Page/Latest/Column"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 4

@@ -8,11 +8,11 @@ func shot(ui, name: String, dir: String) -> void:
 func _ready() -> void:
 	var dir: String = OS.get_cmdline_user_args()[0] if OS.get_cmdline_user_args().size() else "user://"
 	State.slot = "test"
+	UI.cfg.set_value("tutorial", "done", true)
 	var ui = load("res://scenes/main.tscn").instantiate()
-	ui.cfg.set_value("tutorial", "done", true)
 	add_child(ui)
 	await get_tree().process_frame
-	ui.close_modal()
+	UI.close_modal()
 	Game.new_game()
 	State.set_difficulty("learning")
 	State.G.commander = {"name": "Test", "face": Officers.face()}
@@ -25,19 +25,19 @@ func _ready() -> void:
 		for s in G.systems:
 			if not s.explored and Missions.survey_blocker(s.id) == "": Missions.survey(s.id)
 		Game.end_cycle()
-	ui.go("map")
 	for s in G.systems:
 		if s.explored and s.get("guard"):
-			ui.sel.map = s.id
+			UI.sel.map = s.id
 			break
-	ui.go("map")
+	UI.go("map")
+	await shot(ui, "overview_pre", dir)
 	await shot(ui, "map", dir)
 	# a raid on the capital
 	var ships := []
 	for t in ["fighter", "gunboat", "carrier"]:
-		if ui.D.shipTypes.has(t): ships.append(Ships.make(t, {"owner": "chorus"}))
+		if DB.D.shipTypes.has(t): ships.append(Ships.make(t, {"owner": "chorus"}))
 	Battle.queue({"kind": "defend", "sys": G.homeId, "threat": {"owner": "chorus", "name": "Chorus Raid", "ships": ships}})
-	ui.go("battle")
+	UI.go("battle")
 	await shot(ui, "battle_setup", dir)
 	Battle.defend_with(G.fleets[0].id)
 	Game.changed.emit()
@@ -47,9 +47,20 @@ func _ready() -> void:
 		Battle.step()
 	Game.changed.emit()
 	await shot(ui, "battle", dir)
-	ui.sel.hangarTab = "yard"
-	ui.go("fleets")
+	UI.sel.hangarTab = "yard"
+	UI.go("fleets")
 	await shot(ui, "yard", dir)
-	ui.go("stats")
+	UI.go("stats")
 	await shot(ui, "stats", dir)
+	UI.go("overview")
+	await shot(ui, "overview", dir)
+	var sp = Colonies.player_planets()[0]
+	UI.sel.colony = Colonies.ref(sp.s, sp.p)
+	UI.go("buildings")
+	await shot(ui, "colony", dir)
+	ShipDialog.open(G.ships.keys()[0])
+	await shot(ui, "ship_dialog", dir)
+	UI.close_modal()
+	UI.tutorial.show_step(1)
+	await shot(ui, "tutorial", dir)
 	get_tree().quit()

@@ -1,0 +1,82 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/components/fleet_card.gd" id="1"]
+
+[node name="FleetCard" type="PanelContainer"]
+script = ExtResource("1")
+
+[node name="Column" type="VBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="Head" type="HBoxContainer" parent="Column"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="NameEdit" type="LineEdit" parent="Column/Head"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(220, 0)
+
+[node name="Info" type="Label" parent="Column/Head"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"DimLabel"
+
+[node name="Spacer" type="Control" parent="Column/Head"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Mission" type="Label" parent="Column/Head"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"WarnLabel"
+
+[node name="Recall" type="Button" parent="Column/Head"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Recall"
+focus_mode = 0
+
+[node name="Disband" type="Button" parent="Column/Head"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Disband"
+focus_mode = 0
+
+[node name="Officer" type="HBoxContainer" parent="Column"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Portrait" type="TextureRect" parent="Column/Officer"]
+unique_name_in_owner = true
+layout_mode = 2
+texture_filter = 1
+expand_mode = 1
+stretch_mode = 5
+custom_minimum_size = Vector2(40, 36)
+
+[node name="OfficerName" type="Label" parent="Column/Officer"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Relieve" type="Button" parent="Column/Officer"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Relieve"
+focus_mode = 0
+
+[node name="Assign" type="OptionButton" parent="Column/Officer"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Ships" type="VBoxContainer" parent="Column"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="Empty" type="Label" parent="Column"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "No ships. Add some from the hangar."
+theme_type_variation = &"DimLabel"

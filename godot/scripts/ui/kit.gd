@@ -1,4 +1,5 @@
-# Voyager — small helpers that build UI nodes in code (labels, buttons, panels, rich text).
+# Voyager — small helpers for the rows that screens fill in at runtime (labels, buttons, rich text). The fixed parts
+# of the UI are scenes (scenes/), and their look is the theme (theme/voyager.tres).
 class_name Kit
 extends RefCounted
 
@@ -8,17 +9,6 @@ const C_GOOD := Color("#8fc070")
 const C_BAD := Color("#e06a5a")
 const C_WARN := Color("#e0b050")
 const C_ACCENT := Color("#c0592e")
-const C_PANEL := Color("#16120e")
-const C_PANEL2 := Color("#201a14")
-const C_EDGE := Color("#4a3c2c")
-
-static func box(col: Color, edge: Color = C_EDGE, pad: int = 6, border: int = 1) -> StyleBoxFlat:
-	var s := StyleBoxFlat.new()
-	s.bg_color = col
-	s.border_color = edge
-	s.set_border_width_all(border)
-	s.set_content_margin_all(pad)
-	return s
 
 static func lbl(text: String, col = null, size: int = 0) -> Label:
 	var l := Label.new()
@@ -64,35 +54,33 @@ static func btn(text: String, cb: Callable, why: String = "", tip: String = "") 
 	elif tip != "": b.tooltip_text = tip
 	return b
 
+# Disable a button with a reason (shown as its tooltip), or enable it with an optional tooltip.
+static func set_why(b: BaseButton, why: String, tip: String = "") -> void:
+	b.disabled = why != ""
+	b.tooltip_text = why if why != "" else tip
+
+# Replace whatever a persistent button did when pressed.
+static func reconnect(b: BaseButton, cb: Callable) -> void:
+	for c in b.pressed.get_connections(): b.pressed.disconnect(c.callable)
+	b.pressed.connect(cb)
+
 static func hbox(sep: int = 6) -> HBoxContainer:
 	var h := HBoxContainer.new()
 	h.add_theme_constant_override("separation", sep)
 	return h
 
-static func vbox(sep: int = 4) -> VBoxContainer:
-	var v := VBoxContainer.new()
-	v.add_theme_constant_override("separation", sep)
-	return v
-
-static func flow(sep: int = 6) -> HFlowContainer:
-	var f := HFlowContainer.new()
-	f.add_theme_constant_override("h_separation", sep)
-	f.add_theme_constant_override("v_separation", sep)
-	return f
-
-static func card(child: Control = null, col: Color = C_PANEL, edge: Color = C_EDGE) -> PanelContainer:
+# A panel in one of the theme's card styles (theme/voyager.tres: Card2, ActiveCard, DangerCard …).
+static func card(child: Control = null, variation: StringName = &"") -> PanelContainer:
 	var p := PanelContainer.new()
-	p.add_theme_stylebox_override("panel", box(col, edge, 8))
+	p.theme_type_variation = variation
 	if child: p.add_child(child)
 	return p
 
-static func title(text: String, size: int = 28) -> Label:
-	return lbl(text, C_WARN, size)
-
+# A section heading (the theme's HeadLabel).
 static func sub(text: String) -> Label:
-	return lbl(text, C_ACCENT, 22)
-
-static func sep() -> HSeparator: return HSeparator.new()
+	var l := lbl(text)
+	l.theme_type_variation = &"HeadLabel"
+	return l
 
 static func spacer() -> Control:
 	var c := Control.new()
@@ -107,24 +95,6 @@ static func tex(t: Texture2D, scale: float = 1.0) -> TextureRect:
 	r.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	if t: r.custom_minimum_size = t.get_size() * scale
 	return r
-
-static func bar(v: float, max_v: float, col: Color, w: int = 120, h: int = 8) -> ProgressBar:
-	var p := ProgressBar.new()
-	p.max_value = max(0.001, max_v)
-	p.value = clamp(v, 0, max_v)
-	p.show_percentage = false
-	p.custom_minimum_size = Vector2(w, h)
-	var fill := StyleBoxFlat.new()
-	fill.bg_color = col
-	var bg := StyleBoxFlat.new()
-	bg.bg_color = Color("#0c0a08")
-	bg.border_color = C_EDGE
-	bg.set_border_width_all(1)
-	p.add_theme_stylebox_override("fill", fill)
-	p.add_theme_stylebox_override("background", bg)
-	return p
-
-static func hexc(c: String) -> Color: return Color(c)
 
 # The tutorial and data texts are HTML: turn the tags we use into BBCode.
 static func html_to_bb(s: String) -> String:

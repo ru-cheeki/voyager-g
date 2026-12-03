@@ -1,0 +1,102 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/screens/hangar.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/screens/hangar/yard_tab.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/screens/hangar/fleets_tab.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://scenes/screens/hangar/armory_tab.tscn" id="4"]
+[ext_resource type="PackedScene" path="res://scenes/screens/hangar/officers_tab.tscn" id="5"]
+[ext_resource type="PackedScene" path="res://scenes/screens/hangar/scrap_tab.tscn" id="6"]
+[ext_resource type="PackedScene" path="res://scenes/screens/hangar/grave_tab.tscn" id="7"]
+
+[node name="Hangar" type="VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 8
+script = ExtResource("1")
+
+[node name="Head" type="HBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Title" type="Label" parent="Head"]
+layout_mode = 2
+text = "Hangar"
+theme_type_variation = &"TitleLabel"
+
+[node name="Spacer" type="Control" parent="Head"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Summary" type="Label" parent="Head"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"DimLabel"
+
+[node name="TabButtons" type="HBoxContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="yard" type="Button" parent="TabButtons"]
+layout_mode = 2
+text = "Shipyard"
+focus_mode = 0
+
+[node name="fleets" type="Button" parent="TabButtons"]
+layout_mode = 2
+text = "Fleets"
+focus_mode = 0
+
+[node name="armory" type="Button" parent="TabButtons"]
+layout_mode = 2
+text = "Armory"
+focus_mode = 0
+
+[node name="officers" type="Button" parent="TabButtons"]
+layout_mode = 2
+text = "Officers"
+focus_mode = 0
+
+[node name="scrap" type="Button" parent="TabButtons"]
+layout_mode = 2
+text = "Scrap"
+focus_mode = 0
+
+[node name="grave" type="Button" parent="TabButtons"]
+layout_mode = 2
+text = "Graveyard"
+focus_mode = 0
+
+[node name="Scroll" type="ScrollContainer" parent="."]
+layout_mode = 2
+horizontal_scroll_mode = 0
+size_flags_vertical = 3
+
+[node name="Tabs" type="VBoxContainer" parent="Scroll"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 4
+
+[node name="yard" parent="Scroll/Tabs" instance=ExtResource("2")]
+layout_mode = 2
+visible = false
+
+[node name="fleets" parent="Scroll/Tabs" instance=ExtResource("3")]
+layout_mode = 2
+visible = false
+
+[node name="armory" parent="Scroll/Tabs" instance=ExtResource("4")]
+layout_mode = 2
+visible = false
+
+[node name="officers" parent="Scroll/Tabs" instance=ExtResource("5")]
+layout_mode = 2
+visible = false
+
+[node name="scrap" parent="Scroll/Tabs" instance=ExtResource("6")]
+layout_mode = 2
+visible = false
+
+[node name="grave" parent="Scroll/Tabs" instance=ExtResource("7")]
+layout_mode = 2
+visible = false

@@ -1,0 +1,156 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/components/trade_post.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/components/officer_info.tscn" id="2"]
+
+[node name="TradePost" type="PanelContainer"]
+script = ExtResource("1")
+
+[node name="Column" type="VBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="Head" type="HBoxContainer" parent="Column"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Title" type="Label" parent="Column/Head"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"BigLabel"
+theme_override_font_sizes/font_size = 24
+
+[node name="Spacer" type="Control" parent="Column/Head"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="System" type="Button" parent="Column/Head"]
+unique_name_in_owner = true
+layout_mode = 2
+text = ""
+focus_mode = 0
+
+[node name="Desc" type="Label" parent="Column"]
+unique_name_in_owner = true
+layout_mode = 2
+autowrap_mode = 3
+theme_type_variation = &"DimLabel"
+custom_minimum_size = Vector2(120, 0)
+
+[node name="Closed" type="Label" parent="Column"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Closed: you need a safe route there (and it must not be in enemy hands)."
+theme_type_variation = &"BadLabel"
+
+[node name="Restock" type="Label" parent="Column"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"DimLabel"
+
+[node name="ShipsBox" type="VBoxContainer" parent="Column"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="ShipsHead" type="Label" parent="Column/ShipsBox"]
+layout_mode = 2
+text = "⚒ Ships"
+theme_type_variation = &"HeadLabel"
+
+[node name="Ships" type="VBoxContainer" parent="Column/ShipsBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="RatesBox" type="VBoxContainer" parent="Column"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="RatesHead" type="Label" parent="Column/RatesBox"]
+layout_mode = 2
+text = "⇄ Exchange"
+theme_type_variation = &"HeadLabel"
+
+[node name="Rates" type="GridContainer" parent="Column/RatesBox"]
+unique_name_in_owner = true
+layout_mode = 2
+columns = 2
+theme_override_constants/h_separation = 16
+
+[node name="SellBox" type="VBoxContainer" parent="Column"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="SellHead" type="Label" parent="Column/SellBox"]
+layout_mode = 2
+text = "♃ Sell for Crypto Shards"
+theme_type_variation = &"HeadLabel"
+
+[node name="Sell" type="GridContainer" parent="Column/SellBox"]
+unique_name_in_owner = true
+layout_mode = 2
+columns = 2
+theme_override_constants/h_separation = 16
+
+[node name="WeaponsBox" type="VBoxContainer" parent="Column"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="WeaponsHead" type="Label" parent="Column/WeaponsBox"]
+layout_mode = 2
+text = "⚙ Weapons"
+theme_type_variation = &"HeadLabel"
+
+[node name="Weapons" type="VBoxContainer" parent="Column/WeaponsBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="OfficerBox" type="VBoxContainer" parent="Column"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="OfficerHead" type="Label" parent="Column/OfficerBox"]
+layout_mode = 2
+text = "★ Officer for hire"
+theme_type_variation = &"HeadLabel"
+
+[node name="Officer" type="HBoxContainer" parent="Column/OfficerBox"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Portrait" type="TextureRect" parent="Column/OfficerBox/Officer"]
+unique_name_in_owner = true
+layout_mode = 2
+texture_filter = 1
+expand_mode = 1
+stretch_mode = 5
+custom_minimum_size = Vector2(80, 72)
+
+[node name="Info" parent="Column/OfficerBox/Officer" instance=ExtResource("2")]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Deal" type="VBoxContainer" parent="Column/OfficerBox/Officer"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="Price" type="RichTextLabel" parent="Column/OfficerBox/Officer/Deal"]
+unique_name_in_owner = true
+layout_mode = 2
+autowrap_mode = 0
+bbcode_enabled = true
+fit_content = true
+scroll_active = false
+mouse_filter = 1
+
+[node name="Hire" type="Button" parent="Column/OfficerBox/Officer/Deal"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Hire"
+focus_mode = 0

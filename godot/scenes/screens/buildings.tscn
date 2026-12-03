@@ -1,0 +1,138 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/screens/buildings.gd" id="1"]
+
+[node name="Buildings" type="ScrollContainer"]
+layout_mode = 2
+horizontal_scroll_mode = 0
+script = ExtResource("1")
+
+[node name="Page" type="VBoxContainer" parent="."]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[node name="Head" type="HBoxContainer" parent="Page"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Title" type="Label" parent="Page/Head"]
+layout_mode = 2
+text = "Buildings"
+theme_type_variation = &"TitleLabel"
+
+[node name="Spacer" type="Control" parent="Page/Head"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="ColonyPick" type="OptionButton" parent="Page/Head"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="AutoHint" type="Label" parent="Page"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Research Economy AI to unlock Auto (builds at the best spot)."
+theme_type_variation = &"DimLabel"
+
+[node name="Groups" type="VBoxContainer" parent="Page"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Colony" type="VBoxContainer" parent="Page"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="ColonyHead" type="HBoxContainer" parent="Page/Colony"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Sprite" type="TextureRect" parent="Page/Colony/ColonyHead"]
+unique_name_in_owner = true
+layout_mode = 2
+texture_filter = 1
+expand_mode = 1
+stretch_mode = 5
+custom_minimum_size = Vector2(64, 64)
+
+[node name="Titles" type="VBoxContainer" parent="Page/Colony/ColonyHead"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 4
+
+[node name="ColonyName" type="Label" parent="Page/Colony/ColonyHead/Titles"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"BigLabel"
+
+[node name="ColonyKind" type="RichTextLabel" parent="Page/Colony/ColonyHead/Titles"]
+unique_name_in_owner = true
+layout_mode = 2
+bbcode_enabled = true
+fit_content = true
+scroll_active = false
+autowrap_mode = 3
+mouse_filter = 1
+size_flags_horizontal = 3
+
+[node name="ColonyYields" type="RichTextLabel" parent="Page/Colony/ColonyHead/Titles"]
+unique_name_in_owner = true
+layout_mode = 2
+bbcode_enabled = true
+fit_content = true
+scroll_active = false
+autowrap_mode = 3
+mouse_filter = 1
+size_flags_horizontal = 3
+
+[node name="Layers" type="VBoxContainer" parent="Page/Colony"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="Project" type="VBoxContainer" parent="Page/Colony"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="ProjectHead" type="Label" parent="Page/Colony/Project"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"HeadLabel"
+
+[node name="ProjectCard" type="PanelContainer" parent="Page/Colony/Project"]
+layout_mode = 2
+
+[node name="Column" type="VBoxContainer" parent="Page/Colony/Project/ProjectCard"]
+layout_mode = 2
+theme_override_constants/separation = 3
+
+[node name="ProjectName" type="Label" parent="Page/Colony/Project/ProjectCard/Column"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"WarnLabel"
+
+[node name="ProjectDesc" type="Label" parent="Page/Colony/Project/ProjectCard/Column"]
+unique_name_in_owner = true
+layout_mode = 2
+autowrap_mode = 3
+theme_type_variation = &"DimLabel"
+custom_minimum_size = Vector2(120, 0)
+
+[node name="ProjectInfo" type="RichTextLabel" parent="Page/Colony/Project/ProjectCard/Column"]
+unique_name_in_owner = true
+layout_mode = 2
+bbcode_enabled = true
+fit_content = true
+scroll_active = false
+autowrap_mode = 3
+mouse_filter = 1
+size_flags_horizontal = 3
+
+[node name="ProjectBuild" type="Button" parent="Page/Colony/Project/ProjectCard/Column"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Build"
+focus_mode = 0
