@@ -1,8 +1,15 @@
-# Voyager — a planet on the Systems screen: what it is, its ratings, settling or colonizing it, and for your colonies
-# their buildings and construction per layer and their yields.
+# Voyager — a planet on the Colonies screen: what it is, its ratings, settling or colonizing it, and for your colonies
+# their buildings and construction per layer and their yields. Click it to mark it on the solar system map.
 extends PanelContainer
 
-func show_planet(s: Dictionary, p: Dictionary) -> void:
+var _idx := -1
+
+func _gui_input(e: InputEvent) -> void:
+	if e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT: UI.select_planet(_idx)
+
+func show_planet(s: Dictionary, p: Dictionary, picked := false) -> void:
+	_idx = p.idx
+	theme_type_variation = "ActiveCard" if picked else "Card2"
 	var D: Dictionary = DB.D
 	%Sprite.texture = Art.planet(p, s.name + str(p.idx))
 	%Sprite.custom_minimum_size = %Sprite.texture.get_size() * (1.5 if D.planetSizes[p.size].sprite > 20 else 2.0)

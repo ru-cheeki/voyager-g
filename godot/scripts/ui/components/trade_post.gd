@@ -6,7 +6,7 @@ func show_post(post: Dictionary) -> void:
 	var s: Dictionary = State.G.systems[post.sys]
 	%Title.text = "⚖ " + Trade.title(post)
 	%System.text = s.name
-	%System.pressed.connect(func(): UI.go("system", s.id))
+	%System.pressed.connect(func(): UI.go("map", s.id))
 	%Desc.text = D.trade.kinds[post.kind].desc
 	var open := Trade.is_open(post)
 	%Closed.visible = not open

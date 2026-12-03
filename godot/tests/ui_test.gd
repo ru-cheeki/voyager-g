@@ -52,7 +52,7 @@ func _ready() -> void:
 			if s.explored and s.get("guard") and s.guard.owner == "pirate":
 				for f in Ships.idle_fleets():
 					if Missions.blocker(f.id, "attack", s.id) == "": Missions.launch(f.id, "attack", s.id)
-		for scr in ["overview", "system", "buildings", "research", "fleets", "battle", "trade", "stats", "achievements", "log", "settings"]:
+		for scr in ["overview", "map", "colonies", "buildings", "research", "fleets", "battle", "trade", "stats", "achievements", "log", "settings"]:
 			UI.go(scr)
 			await get_tree().process_frame
 		for t in ["yard", "fleets", "armory", "officers", "scrap", "grave"]:
@@ -60,13 +60,16 @@ func _ready() -> void:
 			UI.go("fleets")
 			await get_tree().process_frame
 		for s in G.systems.slice(0, 12):
-			UI.go("system", s.id)
+			UI.go("map", s.id)
+			await get_tree().process_frame
+			UI.go("colonies", s.id)
+			if s.planets.size(): UI.select_planet(s.planets[-1].idx)
 			await get_tree().process_frame
 		var map: Control = ui.find_child("Map", true, false)
 		var pick: int = G.systems[i % G.systems.size()].id
 		map.picked.emit(pick)  # a click on the always-visible star map opens that system
 		await get_tree().process_frame
-		assert(UI.screen == "system" and UI.sel.system == pick and map.selected == pick)
+		assert(UI.screen == "map" and UI.system_id() == pick and map.selected == pick)
 		if Colonies.player_planets().size():
 			var sp = Colonies.player_planets()[0]
 			UI.sel.colony = Colonies.ref(sp.s, sp.p)

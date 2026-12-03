@@ -37,7 +37,8 @@ theme/voyager.tres     the look: fonts (VT323 with the icon font as fallback), b
 scenes/main.tscn       the game window: top bar, navigation, the screens, toasts, tutorial, dialogs
 scenes/shell/          top bar (and its stat chip), navigation, toasts, tutorial panel, dialog layer
 scenes/screens/        one scene per screen; the Hangar's tabs in screens/hangar/
-scenes/star_map/       the galaxy view (custom-drawn, always on screen) and the system panel of the Systems screen
+scenes/star_map/       the galaxy view and the solar system map (both custom-drawn; one is always on screen) and the
+                       system panel of the Star Map screen
 scenes/dialogs/        dialog contents: difficulty, commander, new ship, ship details, battle report, game over, …
 scenes/components/     repeated pieces the screens fill in: planet, building, tech, fleet, ship, battle unit,
                        trading post, officer, achievement, log row …
@@ -57,7 +58,7 @@ tests/                 headless tests (below)
 
 The game state `G` is the same dictionary shape as the JS game's, so the GDScript reads like the JS it came from: `G.res.metal`, `D.buildings[key].cost`.
 
-**How the UI fits together.** `main.tscn` puts the navigation on the left and the `Workspace` (`shell/workspace.gd`) beside it: the star map, always visible, and `ScreenHost` with the open screen. Every screen is a child of `ScreenHost`, named after its id (`overview`, `system`, `fleets` …); `UI.go("system", id)` shows one (and, for `system`, selects that system on the map). The workspace gives each screen its panel width (`WIDTH`). When the game changes (`Game.changed`), `UI` emits `redraw` once per frame, and the open screen's `refresh()` updates its nodes from `G`. The fixed parts of a screen live in its scene and are reached by unique name (`%Name`); lists are filled with component scenes (`show_…()` sets one up). Dialogs are content scenes with a small `open()` (`ShipDialog.open(id)`), shown by the dialog layer. To restyle, edit the theme; to rearrange a screen, edit its scene in the editor.
+**How the UI fits together.** `main.tscn` puts the navigation on the left and the `Workspace` (`shell/workspace.gd`) beside it: the map area, always visible, and `ScreenHost` with the open screen. The map area shows the galaxy, or on the Colonies screen the solar system map of the selected system. Every screen is a child of `ScreenHost`, named after its id (`overview`, `map`, `colonies`, `fleets` …); `UI.go("map", id)` shows one (for `map` and `colonies` the argument selects a system, read back with `UI.system_id()`). The workspace gives each screen its panel width (`WIDTH`). When the game changes (`Game.changed`), `UI` emits `redraw` once per frame, and the open screen's `refresh()` updates its nodes from `G`. The fixed parts of a screen live in its scene and are reached by unique name (`%Name`); lists are filled with component scenes (`show_…()` sets one up). Dialogs are content scenes with a small `open()` (`ShipDialog.open(id)`), shown by the dialog layer. To restyle, edit the theme; to rearrange a screen, edit its scene in the editor.
 
 ## Tests
 

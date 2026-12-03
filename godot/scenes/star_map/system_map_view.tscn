@@ -1,0 +1,10 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/star_map/system_map_view.gd" id="1"]
+
+[node name="SystemMapView" type="Control"]
+clip_contents = true
+mouse_filter = 0
+size_flags_horizontal = 3
+size_flags_vertical = 3
+script = ExtResource("1")

@@ -27,11 +27,18 @@ func _ready() -> void:
 		Game.end_cycle()
 	for s in G.systems:
 		if s.explored and s.get("guard"):
-			UI.sel.map = s.id
+			UI.select_system(s.id)
 			break
-	UI.go("system")
+	UI.go("map")
 	await shot(ui, "overview_pre", dir)
-	await shot(ui, "system", dir)
+	await shot(ui, "map", dir)
+	UI.go("colonies", G.homeId)
+	UI.select_planet(0)
+	await shot(ui, "colonies", dir)
+	for s in G.systems:
+		if s.explored and s.id != G.homeId and D_kind(s) != "":
+			UI.go("colonies", s.id)
+			await shot(ui, "colonies_" + D_kind(s), dir)
 	# a raid on the capital
 	var ships := []
 	for t in ["fighter", "gunboat", "carrier"]:
@@ -64,3 +71,7 @@ func _ready() -> void:
 	UI.tutorial.show_step(1)
 	await shot(ui, "tutorial", dir)
 	get_tree().quit()
+
+func D_kind(s: Dictionary) -> String:
+	var st: Dictionary = DB.D.starClasses[s.star]
+	return st.get("kind", "") if st.get("kind") else ("giant" if st.size >= 4 else "")

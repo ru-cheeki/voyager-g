@@ -20,6 +20,8 @@ func next_step() -> void:
 
 func new_game() -> void:
 	Game.new_game()
+	UI.sel.erase("system")  # a new galaxy: start at the new capital
+	UI.sel.planet = -1
 	start()
 
 func _on_log(e: Dictionary) -> void:

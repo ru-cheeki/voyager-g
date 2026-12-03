@@ -22,11 +22,28 @@ func _ready() -> void:
 	Game.changed.connect(refresh)
 	Battle.started.connect(func(): go("battle"))
 
+# go("map", id) and go("colonies", id) select that system (shared by both, and by the star map).
 func go(name: String, arg = null) -> void:
-	if arg != null: sel[name] = arg
+	if arg != null:
+		if name in ["map", "colonies"]: select_system(arg)
+		else: sel[name] = arg
 	screen = name
 	Game.battle_screen_open = name == "battle"
 	screen_changed.emit(name)
+	refresh()
+
+# The system selected on the star map (your capital until you pick one), and the planet picked in it (-1: none).
+func system_id() -> int:
+	var G: Dictionary = State.G
+	var id: int = sel.get("system", G.get("homeId", 0))
+	return id if id >= 0 and id < G.get("systems", []).size() else G.get("homeId", 0)
+
+func select_system(id: int) -> void:
+	if sel.get("system") != id: sel.planet = -1
+	sel.system = id
+
+func select_planet(idx: int) -> void:
+	sel.planet = idx
 	refresh()
 
 # Redraw once at the end of this frame, however often it is asked for.

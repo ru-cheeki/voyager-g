@@ -4,6 +4,11 @@ Versions: MINOR for new features, PATCH for fixes and tweaks. The version shown 
 
 
 
+## 0.116.0 — 2026-12-03
+- **Godot port: the solar system map is back, and it is where the Colonies are.** The browser game's solar system map (`js/sysmap.js`: the star's edge, planets to scale on their orbits, colony brackets, orbital stations, the trading post, habitability pips, guards at the jump point; pulsars, black holes, white dwarfs and hypergiants drawn specially) is ported as `scenes/star_map/system_map_view.tscn`.
+- **Star Map and Colonies are two screens again, sharing the selected system.** Select a system on the galaxy map: the **Star Map** panel shows it (star, owner, route, raids, survey, guards and defenses, attack, trade), without the planet list. Click **Colonies** (in the navigation or the panel): the solar system map of that system takes the galaxy's place on the left, with a ✦ Star Map button to go back, and the panel lists its planets: your colonies with buildings and construction per layer and yields, free worlds with Settle or a colony expedition, the system's projects, and a row of buttons to each system you hold. Clicking a planet on the map highlights and scrolls to its card (and clicking a card marks the planet on the map).
+- Replaces 0.115.0's combined "Systems" screen. The tutorial's Star Map and Colonies steps open their own screens again.
+
 ## 0.115.0 — 2026-12-03
 - **Godot port: the star map is always on screen.** The window is now the navigation, the galaxy map (it fills the space that's left) and the open screen in a panel beside it, which can be dragged wider. Each screen has its own panel width. Clicking a system on the map opens it; opening a system from anywhere else (a trading post's system button, the list of your systems) selects it on the map and centres the view on it.
 - **Colonies and the system view are one screen, "Systems"** (`scenes/screens/system.tscn`). It shows the selected system as the map's side panel did (star, owner, route, raids, survey, guards, attack, trade, projects, planets), and its planet cards now also list a colony's buildings and construction per layer, as the Colonies screen did. A row of buttons at the top jumps to each system you hold, with its colony count. The tutorial's Star Map and Colonies steps open this screen. The browser game in `js/` is unchanged.

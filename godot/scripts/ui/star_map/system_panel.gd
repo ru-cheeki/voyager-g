@@ -1,7 +1,7 @@
-# Voyager — the selected system: star, owner, route, raids, survey, guards and defenses, attacking, trade, projects, planets.
+# Voyager — the selected system on the Star Map screen: star, owner, route, raids, survey, guards and defenses,
+# attacking, trade. (Its planets and colonies are on the Colonies screen.)
 extends VBoxContainer
 
-const PLANET := preload("res://scenes/components/planet_card.tscn")
 var D: Dictionary:
 	get: return DB.D
 var G: Dictionary:
@@ -31,7 +31,7 @@ func show_system(s: Dictionary) -> void:
 	for th in G.threats:
 		if th.target == s.id: %Threats.add_child(Kit.lbl("☠ %s arrives in %s!" % [th.name, Txt.plural(th.eta, "Cycle")], Kit.C_BAD))
 	%Survey.visible = not known
-	for n in [%Guard, %Defenses, %Attack, %TradePost, %Projects, %PlanetsBox]: n.visible = false
+	for n in [%Guard, %Defenses, %Attack, %TradePost]: n.visible = false
 	if not known:
 		%SurveyCost.text = "Survey probe: " + U.cost_text(State.cost(D.survey.cost))
 		Kit.set_why(%SurveyButton, Missions.survey_blocker(s.id))
@@ -42,14 +42,6 @@ func show_system(s: Dictionary) -> void:
 	var post = Trade.at(s.id)
 	%TradePost.visible = post != null
 	if post: %TradePost.text = "⚖ " + Trade.title(post)
-	_projects(s)
-	%PlanetsBox.visible = true
-	%NoPlanets.visible = s.planets.is_empty()
-	Kit.clear(%Planets)
-	for p in s.planets:
-		var c := PLANET.instantiate()
-		%Planets.add_child(c)
-		c.show_planet(s, p)
 
 func _guard(s: Dictionary) -> void:
 	var g = Missions.guard(s)
@@ -82,13 +74,3 @@ func _attack(s: Dictionary) -> void:
 		row.add_child(Kit.btn("⚔ Attack", func(): if Missions.launch(f.id, "attack", s.id): Game.changed.emit(), Missions.blocker(f.id, "attack", s.id)))
 		%AttackFleets.add_child(row)
 	%NoFleets.visible = not any
-
-func _projects(s: Dictionary) -> void:
-	Kit.clear(%Projects)
-	if s.owner != "player": return
-	for k in D.systemProjects:
-		var pj: Dictionary = D.systemProjects[k]
-		if s.get("projects", {}).get(k): %Projects.add_child(Kit.lbl("✺ %s: +%s Power" % [pj.name, U.fmt1(Colonies.project_power(s, k))], Kit.C_WARN))
-		for c in s.get("projectBuild", []):
-			if c.key == k: %Projects.add_child(Kit.lbl("✺ %s under construction · %s" % [pj.name, Txt.plural(c.eta, "Cycle")], Kit.C_DIM))
-	%Projects.visible = %Projects.get_child_count() > 0
