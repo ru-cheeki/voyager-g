@@ -29,9 +29,9 @@ func _ready() -> void:
 		if s.explored and s.get("guard"):
 			UI.sel.map = s.id
 			break
-	UI.go("map")
+	UI.go("system")
 	await shot(ui, "overview_pre", dir)
-	await shot(ui, "map", dir)
+	await shot(ui, "system", dir)
 	# a raid on the capital
 	var ships := []
 	for t in ["fighter", "gunboat", "carrier"]:

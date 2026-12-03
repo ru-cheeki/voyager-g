@@ -17,15 +17,9 @@ text = "☰  Overview"
 alignment = 0
 focus_mode = 0
 
-[node name="map" type="Button" parent="Column"]
+[node name="system" type="Button" parent="Column"]
 layout_mode = 2
-text = "✦  Star Map"
-alignment = 0
-focus_mode = 0
-
-[node name="colonies" type="Button" parent="Column"]
-layout_mode = 2
-text = "⌂  Colonies"
+text = "✦  Systems"
 alignment = 0
 focus_mode = 0
 

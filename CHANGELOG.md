@@ -4,6 +4,10 @@ Versions: MINOR for new features, PATCH for fixes and tweaks. The version shown 
 
 
 
+## 0.115.0 — 2026-12-03
+- **Godot port: the star map is always on screen.** The window is now the navigation, the galaxy map (it fills the space that's left) and the open screen in a panel beside it, which can be dragged wider. Each screen has its own panel width. Clicking a system on the map opens it; opening a system from anywhere else (a trading post's system button, the list of your systems) selects it on the map and centres the view on it.
+- **Colonies and the system view are one screen, "Systems"** (`scenes/screens/system.tscn`). It shows the selected system as the map's side panel did (star, owner, route, raids, survey, guards, attack, trade, projects, planets), and its planet cards now also list a colony's buildings and construction per layer, as the Colonies screen did. A row of buttons at the top jumps to each system you hold, with its colony count. The tutorial's Star Map and Colonies steps open this screen. The browser game in `js/` is unchanged.
+
 ## 0.114.0 — 2026-12-03
 - **Godot port: the UI is made of scenes.** Every part of the window is now a scene you can open and edit in the Godot editor: the main window (`godot/scenes/main.tscn`), the top bar, navigation, toasts, tutorial panel and dialog layer (`scenes/shell/`), each screen (`scenes/screens/`, the Hangar's six tabs in `scenes/screens/hangar/`), the Star Map with its galaxy view and system panel (`scenes/star_map/`), every dialog (`scenes/dialogs/`) and the repeated pieces: planet, colony, building, technology, fleet, ship, battle unit, trading post, officer and achievement cards (`scenes/components/`).
 - **The look is a theme resource**, `godot/theme/voyager.tres` (fonts, buttons, panels and card styles, label and bar styles), set as the project theme instead of being built in code.

@@ -17,6 +17,7 @@ func show_step(i: int) -> void:
 	step = i
 	var st: Dictionary = steps[i]
 	var scr = st.get("screen")
+	if scr in ["map", "colonies"]: scr = "system"  # the JS game's two screens are one here
 	if scr and (scr != "battle" or State.G.get("battle")): UI.go(scr)
 	%Title.text = st.title
 	%Step.text = "%d / %d" % [i + 1, steps.size()]

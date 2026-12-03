@@ -1,4 +1,5 @@
-# Voyager — a planet in the Star Map's system panel: what it is, its ratings, and settling or colonizing it.
+# Voyager — a planet on the Systems screen: what it is, its ratings, settling or colonizing it, and for your colonies
+# their buildings and construction per layer and their yields.
 extends PanelContainer
 
 func show_planet(s: Dictionary, p: Dictionary) -> void:
@@ -23,10 +24,12 @@ func show_planet(s: Dictionary, p: Dictionary) -> void:
 	var mine: bool = colony != null and s.owner == "player"
 	%Yields.visible = mine
 	%Buildings.visible = mine
+	%Layers.visible = mine
 	%Cost.visible = false
 	%Action.visible = false
 	if mine:
 		%Yields.text = Txt.yields(Economy.planet_yield(p, Economy.caps().eff))
+		_layers(p)
 		%Buildings.pressed.connect(func():
 			UI.sel.colony = Colonies.ref(s, p)
 			UI.go("buildings"))
@@ -46,3 +49,15 @@ func _action(cost: String, label: String, why: String, act: Callable) -> void:
 	%Action.disabled = why != ""
 	%Action.tooltip_text = why
 	%Action.pressed.connect(func(): if act.call(): Game.changed.emit())
+
+func _layers(p: Dictionary) -> void:
+	var D: Dictionary = DB.D
+	Kit.clear(%Layers)
+	for layer in Colonies.LAYERS:
+		if not Colonies.slots(p, layer): continue
+		var parts := []
+		for k in p.colony[layer]:
+			if p.colony[layer][k]: parts.append("%s %d" % [D.buildings[k].name, p.colony[layer][k]])
+		for c in p.colony.get("build", []):
+			if c.layer == layer: parts.append("[color=#e0b050]⚒ %s (%d)[/color]" % [D.buildings[c.key].name, c.eta])
+		%Layers.add_child(Kit.rich("[color=#8a7f6a]%s %d/%d:[/color] %s" % [D.layers[layer], Colonies.slots_used(p, layer), Colonies.slots(p, layer), ", ".join(parts) if parts.size() else "—"]))
