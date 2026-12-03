@@ -60,7 +60,7 @@ func _colony(r: String) -> void:
 			if c.layer != layer: continue
 			var site := SITE.instantiate()
 			%Layers.add_child(site)
-			site.show_site(c.key, c.eta, c.total, D.buildings[c.key].name)
+			site.show_site(c, D.buildings[c.key].name)
 		for k in D.buildings:
 			if not D.buildings[k].layers.has(layer): continue
 			var lv: int = p.colony[layer].get(k, 0)
@@ -79,7 +79,7 @@ func _colony(r: String) -> void:
 		var state := ""
 		if s.get("projects", {}).get(k): state = " · built"
 		for c in s.get("projectBuild", []):
-			if c.key == k: state = " · under construction, %s" % Txt.plural(c.eta, "Cycle")
+			if c.key == k: state = " · under construction, ready on %s" % Txt.ready_at(c)
 		%ProjectInfo.text = "%s · %d Cycles · +%s Power%s" % [U.cost_text(Colonies.project_cost(k)), pj.cycles, U.fmt1(Colonies.project_power(s, k)), state]
 		Kit.set_why(%ProjectBuild, Colonies.project_blocker(s, k))
 		Kit.reconnect(%ProjectBuild, func(): if Colonies.build_project(s.id, k): Game.changed.emit())

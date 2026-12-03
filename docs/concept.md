@@ -41,7 +41,13 @@ gacha-like shipyard, and fleets fight turn-based card battles.
 
 1. **Cycle.** You give orders (build, research, send probes, colonists and fleets, trade, refit), then press
    **End Cycle** (or Space/Enter). Production, construction, missions, research, the xenos and raids then advance
-   one step. Cycles only advance when you end them; there is no auto-cycle.
+   one step. In the browser game Cycles only advance when you end them; there is no auto-cycle.
+   **Godot port: Cycles run on their own** (`DATA.clock`). A Cycle is 4 sub-cycles of 4 seconds (16 s); the top bar
+   shows one little bar per sub-cycle (finished ones lit, the running one blinking once a second). The game starts
+   paused and pauses itself when the window loses focus or the tab is hidden; Play/Pause (Space) and End Cycle
+   (Enter, the remaining sub-cycles pass at once) stay. Time stands still during the tutorial, dialogs and battles.
+   Production, missions and travel, research and the xenos still move once per full Cycle; **construction** finishes
+   on the sub-cycle it began, whole Cycles later (started on Cycle 3 · 2 with 3 Cycles to build: ready on Cycle 6 · 2).
 2. **No away progress** (removed v0.82.5): nothing is produced while the game is closed; a game only moves when you
    end a Cycle.
 3. **Incremental growth.** Production grows wide (more colonies) rather than tall: building levels get steeply more

@@ -39,6 +39,7 @@ Battle="*res://scripts/core/battle.gd"
 AI="*res://scripts/core/ai.gd"
 Game="*res://scripts/core/game.gd"
 UI="*res://scripts/ui/ui.gd"
+Clock="*res://scripts/ui/clock.gd"
 
 [display]
 

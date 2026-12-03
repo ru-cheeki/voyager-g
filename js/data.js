@@ -410,6 +410,10 @@ Object.defineProperty(DATA, 'officers', { get: () => (typeof G !== 'undefined' &
 // of Rare Minerals. Its crust is stable enough (habitability 3) for Core Drills on the surface.
 DATA.deposits = { rare: { name: 'Rare deposit', bonus: 2 } };
 DATA.construction = { cycles: 3, cap: { power: 3, infra: 3 } }; // every build or upgrade: Cycles to finish, capacity drawn meanwhile
+// Godot port only (the browser game ignores it): Cycles advance on their own, each made of `subCycles` sub-cycles of
+// `subSeconds` real seconds; the game can be paused. Construction finishes on the sub-cycle it began, whole Cycles
+// later; production, missions, research and the xenos still move once per full Cycle.
+DATA.clock = { subCycles: 4, subSeconds: 4 };
 DATA.demolishRefund = 0.25;  // part of everything invested in a building (all levels) returned when it is demolished
 // Blueprints (v0.112, Ships.bp): a ship of yours that is destroyed or scrapped leaves a blueprint of its rarity with
 // ownChance; every enemy ship destroyed in a battle (not monsters, not Planetary Defenses) with enemyChance, paid out
@@ -592,7 +596,9 @@ DATA.tutorial = [
   },
   {
     target: '#btn-end', title: 'Cycles',
-    text: 'Time moves in Cycles. <b>End Cycle</b> (or Space / Enter) advances one: colonies produce, missions travel, research progresses and the xenos make their moves.<br><br>Nothing happens until you end the Cycle, so take your time. (It unlocks when this tour is over.)'
+    text: 'Time moves in Cycles. <b>End Cycle</b> (or Space / Enter) advances one: colonies produce, missions travel, research progresses and the xenos make their moves.<br><br>Nothing happens until you end the Cycle, so take your time. (It unlocks when this tour is over.)',
+    // Godot port (the browser game ignores this): Cycles run on their own
+    godot: 'Time moves in Cycles, and in this version they run on their own: a Cycle is {subs} sub-cycles of {secs} seconds, the little bars beside the Cycle number. Finished sub-cycles stay lit, the running one blinks. Each full Cycle colonies produce, missions travel, research progresses and the xenos make their moves; construction finishes on the sub-cycle it began, whole Cycles later.<br><br>The game starts <b>paused</b>: <b>▶ Play</b> (or Space) lets time run, <b>Pause</b> stops it, and it pauses by itself when you leave the window. <b>End Cycle</b> (or Enter) ends the Cycle at once. Time also stands still during this tour, while a dialog is open and during a battle.'
   },
   {
     screen: 'map', target: '#mapcanvas', title: 'The Star Map',
@@ -650,7 +656,8 @@ DATA.tutorial = [
   },
   {
     screen: 'battle', demo: 'fight', pos: 'side', target: '#board .bhead2 .btnrow', title: 'Auto, and after the fight',
-    text: '<b>Auto</b> fights for you, <b>Resolve instantly</b> skips to the end (both once you have researched the <b>Combat AI</b>, which then runs on 2 Compute per fleet; here, in practice, they are free), <b>Retreat</b> pulls out (in a defense, that loses the system). <b>End Cycle</b> is locked while a fight is on.<br><br>Afterwards, damage stays: fleets at home repair {repair} % of their hull per Cycle, and destroyed ships are gone for good (on Learning, Strong or rarer ones wait in the <b>Graveyard</b> in the Hangar, to be revived for what they first cost). After every fight each surviving ship is <b>in maintenance</b> for 4 to 7 Cycles, the longer the more hull it lost: it can still fight, but <b>fatigued</b> (less damage, half shields), so keep spare ships and a second fleet ready. A victory salvages half the hull cost of every enemy ship destroyed, a few Crypto Shards and sometimes weapons for the armory; a battle report sums it up.<br><br><b>⚖ Rules of engagement</b>, under the battle log, sums all of this up with diagrams.'
+    text: '<b>Auto</b> fights for you, <b>Resolve instantly</b> skips to the end (both once you have researched the <b>Combat AI</b>, which then runs on 2 Compute per fleet; here, in practice, they are free), <b>Retreat</b> pulls out (in a defense, that loses the system). <b>End Cycle</b> is locked while a fight is on.<br><br>Afterwards, damage stays: fleets at home repair {repair} % of their hull per Cycle, and destroyed ships are gone for good (on Learning, Strong or rarer ones wait in the <b>Graveyard</b> in the Hangar, to be revived for what they first cost). After every fight each surviving ship is <b>in maintenance</b> for 4 to 7 Cycles, the longer the more hull it lost: it can still fight, but <b>fatigued</b> (less damage, half shields), so keep spare ships and a second fleet ready. A victory salvages half the hull cost of every enemy ship destroyed, a few Crypto Shards and sometimes weapons for the armory; a battle report sums it up.<br><br><b>⚖ Rules of engagement</b>, under the battle log, sums all of this up with diagrams.',
+    godot: '<b>Auto</b> fights for you, <b>Resolve instantly</b> skips to the end (both once you have researched the <b>Combat AI</b>, which then runs on 2 Compute per fleet; here, in practice, they are free), <b>Retreat</b> pulls out (in a defense, that loses the system). Time stands still while a fight is on.<br><br>Afterwards, damage stays: fleets at home repair {repair} % of their hull per Cycle, and destroyed ships are gone for good (on Learning, Strong or rarer ones wait in the <b>Graveyard</b> in the Hangar, to be revived for what they first cost). After every fight each surviving ship is <b>in maintenance</b> for 4 to 7 Cycles, the longer the more hull it lost: it can still fight, but <b>fatigued</b> (less damage, half shields), so keep spare ships and a second fleet ready. A victory salvages half the hull cost of every enemy ship destroyed, a few Crypto Shards and sometimes weapons for the armory; a battle report sums it up.<br><br><b>⚖ Rules of engagement</b>, under the battle log, sums all of this up with diagrams.'
   },
   {
     target: '.nav-btn[data-a="settings"]', nav: true, title: 'The void is listening',

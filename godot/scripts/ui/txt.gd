@@ -69,3 +69,8 @@ static func log_rows(into: Control, n: int) -> void:
 		r.show_entry(e)
 
 static func clear(n: Node) -> void: Kit.clear(n)
+
+# When a construction site finishes: "Cycle 6 · 2" (Cycle and sub-cycle).
+static func ready_at(c: Dictionary) -> String:
+	var at := Colonies.ready_at(c)
+	return "Cycle %d · %d" % [at[0], at[1]]

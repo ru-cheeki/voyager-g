@@ -32,16 +32,27 @@ func constructing(p: Dictionary, layer: String, key: String):
 		if c.layer == layer and c.key == key: return c
 	return null
 
-# Count down every construction site; finished ones raise the building's level.
-func tick_build(silent: bool = false) -> int:
+# Construction is timed in sub-cycles (Game.tick_index()): a site started on sub-cycle s of Cycle c with n Cycles to go
+# finishes on sub-cycle s of Cycle c + n (`due`). `eta` is kept as the whole Cycles still to go, for display and saves.
+func due_in(n: int) -> int: return Game.tick_index() + n * Game.subs()
+func subs_left(c: Dictionary) -> int: return int(c.get("due", Game.tick_index() + int(c.eta) * Game.subs())) - Game.tick_index()
+# [Cycle, sub-cycle 1–4] on which a construction site finishes.
+func ready_at(c: Dictionary) -> Array:
+	var due: int = int(c.get("due", Game.tick_index() + int(c.eta) * Game.subs()))
+	return [due / Game.subs(), due % Game.subs() + 1]
+
+# Finish every construction site that is due; finished ones raise the building's level.
+func finish_due(silent: bool = false) -> int:
 	var done := 0
+	var now := Game.tick_index()
 	for sp in player_planets():
 		var s: Dictionary = sp.s
 		var p: Dictionary = sp.p
 		if not p.colony.get("build"): continue
 		for c in p.colony.build.duplicate():
-			c.eta -= 1
-			if c.eta > 0: continue
+			if not c.has("due"): continue  # a capacity probe (build_effect), not a real site
+			c.eta = ceili(float(c.due - now) / Game.subs())
+			if c.due > now: continue
 			p.colony.build.erase(c)
 			p.colony[c.layer][c.key] = p.colony[c.layer].get(c.key, 0) + 1
 			if c.key == "bastion" or c.key == "platform": s.garrison = max_garrison(s)
@@ -50,8 +61,9 @@ func tick_build(silent: bool = false) -> int:
 			done += 1
 	for s in player_systems():
 		for c in s.get("projectBuild", []).duplicate():
-			c.eta -= 1
-			if c.eta > 0: continue
+			if not c.has("due"): continue
+			c.eta = ceili(float(c.due - now) / Game.subs())
+			if c.due > now: continue
 			s.projectBuild.erase(c)
 			if not s.get("projects"): s.projects = {}
 			s.projects[c.key] = 1
@@ -59,6 +71,16 @@ func tick_build(silent: bool = false) -> int:
 			done += 1
 	if done and not silent: Audio.voice("construction")
 	return done
+
+# Saves from before sub-cycles: a site with `eta` Cycles to go finishes as the Cycle `eta` from now begins.
+func migrate_due() -> void:
+	for s in G.systems:
+		for p in s.planets:
+			if p.get("colony"):
+				for c in p.colony.get("build", []):
+					if not c.has("due") and not c.get("probe"): c.due = (int(G.cycle) + int(c.eta)) * Game.subs()
+		for c in s.get("projectBuild", []):
+			if not c.has("due") and c.key != "_probe": c.due = (int(G.cycle) + int(c.eta)) * Game.subs()
 
 func level(p: Dictionary, key: String) -> int:
 	if not p.get("colony"): return 0
@@ -193,9 +215,10 @@ func build(r: String, layer: String, key: String) -> bool:
 	pay(build_cost(p, layer, key))
 	var n: int = D.construction.cycles
 	var lv: int = p.colony[layer].get(key, 0) + 1
-	p.colony.build.append({"layer": layer, "key": key, "eta": n, "total": n})
+	p.colony.build.append({"layer": layer, "key": key, "eta": n, "total": n, "due": due_in(n)})
 	Audio.sfx("construct")
-	Log.add("Construction begins: %s %s(%s) on %s, ready in %d Cycles." % [D.buildings[key].name, ("level %d " % lv) if lv > 1 else "", D.layers[layer], planet_name(s, p), n])
+	var at := ready_at(p.colony.build[-1])
+	Log.add("Construction begins: %s %s(%s) on %s, ready on Cycle %d · %d." % [D.buildings[key].name, ("level %d " % lv) if lv > 1 else "", D.layers[layer], planet_name(s, p), at[0], at[1]])
 	return true
 
 # Everything paid for a building so far: the price of each level from 1 up to its current level.
@@ -348,9 +371,10 @@ func build_project(sys_id: int, key: String) -> bool:
 	pay(project_cost(key))
 	var n: int = D.systemProjects[key].cycles
 	if not s.get("projectBuild"): s.projectBuild = []
-	s.projectBuild.append({"key": key, "eta": n, "total": n})
+	s.projectBuild.append({"key": key, "eta": n, "total": n, "due": due_in(n)})
 	Audio.sfx("construct")
-	Log.add("Construction begins: %s around %s, ready in %d Cycles." % [D.systemProjects[key].name, s.name, n])
+	var at := ready_at(s.projectBuild[-1])
+	Log.add("Construction begins: %s around %s, ready on Cycle %d · %d." % [D.systemProjects[key].name, s.name, at[0], at[1]])
 	return true
 
 func player_planets() -> Array:

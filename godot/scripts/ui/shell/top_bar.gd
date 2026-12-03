@@ -1,4 +1,4 @@
-# Voyager — the top bar: stores with their change per Cycle, capacities, rationing, the Cycle and End Cycle (Space / Enter).
+# Voyager — the top bar: stores with their change per Cycle, capacities, rationing, and the Cycle clock (cycle_clock.gd).
 extends PanelContainer
 
 const CHIP := preload("res://scenes/shell/stat_chip.tscn")
@@ -11,7 +11,6 @@ var chips := {}
 func _ready() -> void:
 	for k in D.resources: chips["res:" + k] = _chip(%Resources)
 	for k in D.capacities: chips["cap:" + k] = _chip(%Capacities)
-	%EndCycle.pressed.connect(end_cycle)
 	UI.redraw.connect(refresh)
 
 func _chip(into: Control) -> Control:
@@ -35,13 +34,6 @@ func refresh() -> void:
 			_tip("cap:" + k, "%s — %s" % [c.name, c.desc]))
 	%Rationed.visible = caps.eff < 0.999
 	%Rationed.text = "Rationed %s" % U.pct(caps.eff)
-	%Cycle.text = "Cycle %d" % G.cycle
-	var why := ""
-	if G.get("over"): why = "The game is over"
-	elif G.get("battle"): why = "Finish the battle first"
-	elif G.difficulty == null: why = "Choose a difficulty first"
-	%EndCycle.disabled = why != ""
-	%EndCycle.tooltip_text = why if why else "Space / Enter"
 
 func _tip(key: String, head: String) -> String:
 	var bd := Economy.breakdown(key)
@@ -54,14 +46,3 @@ func _tip(key: String, head: String) -> String:
 		for x in bd.minus.slice(0, 12): lines.append("  −%s  %s" % [U.fmt1(x[1]), x[0]])
 	if not bd.plus.size() and not bd.minus.size(): lines.append("Nothing makes or uses it yet.")
 	return "\n".join(lines)
-
-func end_cycle() -> void:
-	if UI.blocked(): return
-	if not Game.end_cycle() and G.get("battle"): UI.go("battle")
-
-func _unhandled_input(e: InputEvent) -> void:
-	if e is InputEventKey and e.pressed and not e.echo and e.keycode in [KEY_SPACE, KEY_ENTER, KEY_KP_ENTER]:
-		var f := get_viewport().gui_get_focus_owner()
-		if f is LineEdit or f is TextEdit: return
-		end_cycle()
-		get_viewport().set_input_as_handled()

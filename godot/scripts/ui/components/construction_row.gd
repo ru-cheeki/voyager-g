@@ -1,8 +1,9 @@
-# Voyager — a construction site: what is being built and how long it still takes.
+# Voyager — a construction site: what is being built, when it finishes (Cycle and sub-cycle) and how far along it is.
 extends HBoxContainer
 
-func show_site(key: String, eta: int, total: int, name: String) -> void:
-	%Icon.texture = Art.building(key) if DB.D.buildings.has(key) else null
-	%Name.text = "⚒ %s — ready in %s" % [name, Txt.plural(eta, "Cycle")]
+func show_site(c: Dictionary, name: String) -> void:
+	%Icon.texture = Art.building(c.key) if DB.D.buildings.has(c.key) else null
+	%Name.text = "⚒ %s — ready on %s" % [name, Txt.ready_at(c)]
+	var total: int = int(c.total) * Game.subs()
 	%Progress.max_value = max(1, total)
-	%Progress.value = total - eta
+	%Progress.value = total - Colonies.subs_left(c)

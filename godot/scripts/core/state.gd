@@ -15,6 +15,7 @@ func new_game() -> void:
 	G = {
 		"version": SAVE_VERSION,
 		"cycle": 1,
+		"sub": 0,                     # sub-cycle of the Cycle, 0 … DATA.clock.subCycles - 1
 		"officerDefs": {},
 		"officers": {},
 		"graveyard": [],
@@ -139,8 +140,14 @@ func load_game() -> bool:
 		data.researching = "scanning"
 		data.researchProgress = 0.0
 	G = data
-	Trade.migrate()
+	migrate()
 	return true
+
+# Fields added after a save was made get their defaults.
+func migrate() -> void:
+	if not G.has("sub"): G.sub = 0  # sub-cycles (0.119)
+	Colonies.migrate_due()
+	Trade.migrate()
 
 func wipe() -> void:
 	if FileAccess.file_exists(path()): DirAccess.remove_absolute(path())
@@ -150,4 +157,5 @@ func import_save(s: String) -> bool:
 	var data = str_to_var(Marshalls.base64_to_utf8(s.strip_edges()))
 	if not (data is Dictionary) or data.get("version") != SAVE_VERSION: return false
 	G = data
+	migrate()
 	return true

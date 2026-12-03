@@ -17,10 +17,36 @@ var _save_t := 0.0
 var _over_ticks := 0
 var battle_screen_open := false   # the battle ticker only runs while the battle is on screen
 
-func end_cycle() -> bool:
+# ---- time: Cycles of DATA.clock.subCycles sub-cycles (Clock runs them in real time; End Cycle skips ahead) ----
+func subs() -> int: return int(D.clock.subCycles)
+func sub() -> int: return int(G.get("sub", 0))
+# Sub-cycles since the start of the game: construction is timed in these.
+func tick_index() -> int: return int(G.cycle) * subs() + sub()
+
+func can_advance() -> bool:
 	if G.is_empty() or G.get("over") or locked or State.sandboxed: return false
 	if G.get("battle") and G.battle.phase == "over": Battle.close()
-	if G.get("battle"): return false   # finish the battle first
+	return not G.get("battle")   # finish the battle first
+
+# One sub-cycle passes. After the last one the Cycle ends (production, missions, research, the xenos …).
+func sub_tick() -> bool:
+	if not can_advance(): return false
+	if sub() + 1 >= subs(): return _cycle()
+	G.sub = sub() + 1
+	Colonies.finish_due()
+	changed.emit()
+	return true
+
+# End Cycle now: the remaining sub-cycles of this Cycle pass at once (construction due in them finishes), then the
+# Cycle ends.
+func end_cycle() -> bool:
+	if not can_advance(): return false
+	while sub() + 1 < subs():
+		G.sub = sub() + 1
+		Colonies.finish_due()
+	return _cycle()
+
+func _cycle() -> bool:
 	Audio.sfx("cycle")
 	Ships.tick_maint()
 	Trade.tick()
@@ -32,6 +58,8 @@ func end_cycle() -> bool:
 	AI.tick()
 	Battle.check_factions()
 	G.cycle += 1
+	G.sub = 0
+	Colonies.finish_due()
 	Achievements.check()
 	State.save()
 	changed.emit()

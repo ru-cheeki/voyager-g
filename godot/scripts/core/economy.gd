@@ -168,7 +168,6 @@ func record() -> void:
 	if G.history.size() > D.config.historyMax: G.history = G.history.slice(G.history.size() - int(D.config.historyMax))
 
 func tick() -> void:
-	Colonies.tick_build()
 	var inc := income()
 	for k in ["metal", "rare", "organics", "research", "crypto"]: G.res[k] += inc[k]
 	# Refineries and chemical plants run as far as the stockpile allows.

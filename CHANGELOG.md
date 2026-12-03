@@ -4,6 +4,14 @@ Versions: MINOR for new features, PATCH for fixes and tweaks. The version shown 
 
 
 
+## 0.119.0 — 2026-12-03
+- **Godot port: Cycles run on their own.** A Cycle is now 4 **sub-cycles** of 4 seconds (`DATA.clock`). The top bar shows one little bar per sub-cycle: finished ones stay lit, the running one blinks once a second, the rest are dark. **▶ Play / Pause** (Space) starts and stops time; **End Cycle** (Enter) still ends the Cycle at once, letting its remaining sub-cycles pass.
+- **The game is paused when it loads**, and pauses itself when the window loses focus or the browser tab is hidden (you resume it yourself). Time also stands still during the tutorial, while a dialog is open, during a battle, before a difficulty is chosen and after the game is over.
+- **Construction is timed in sub-cycles**: it finishes on the sub-cycle it began, whole Cycles later (started on Cycle 3 · 2, 3 Cycles to build: ready on Cycle 6 · 2). Construction sites, colonies and system projects show "ready on Cycle 6 · 2". Production, fleet and probe travel, research and the xenos still move once per full Cycle.
+- Saves from before keep working: they get sub-cycle 1, and a construction site with *n* Cycles to go finishes as the Cycle *n* from now begins. Imported saves now get the same load fixes as saved ones.
+- The tutorial explains the clock in this version (a `godot` text on the Cycles step and the battle step, which the browser game ignores), and its numbers ({repair}, {build} …) are now filled in, as in the browser game.
+- The browser game in `js/` is unchanged.
+
 ## 0.118.1 — 2026-12-03
 - **3D star map: height lines can be switched off, and are off by default.** The lines from every star down to the galactic plane looked like hyperlanes to new systems. A **Height lines** toggle in the map's top-right corner shows them; the choice is remembered.
 - **One dust grain per planet**: each charted star's light now falls on as many grains as the system has planets, on their orbits (hot worlds close, frozen ones far out) and sized by planet size, instead of a cloud of 28 that looked like planets.

@@ -60,7 +60,7 @@ func _projects(s: Dictionary) -> void:
 		var pj: Dictionary = D.systemProjects[k]
 		if s.get("projects", {}).get(k): %ProjectLines.add_child(Kit.lbl("✺ %s: online, +%s Power" % [pj.name, U.fmt1(Colonies.project_power(s, k))], Kit.C_WARN))
 		for c in s.get("projectBuild", []):
-			if c.key == k: %ProjectLines.add_child(Kit.lbl("✺ %s under construction · %s left" % [pj.name, Txt.plural(c.eta, "Cycle")], Kit.C_DIM))
+			if c.key == k: %ProjectLines.add_child(Kit.lbl("✺ %s under construction · ready on %s" % [pj.name, Txt.ready_at(c)], Kit.C_DIM))
 	if %ProjectLines.get_child_count() == 0:
 		%ProjectLines.add_child(Kit.lbl("None yet. Megastructures for the whole system are built on the Buildings screen.", Kit.C_DIM))
 	%Projects.visible = true

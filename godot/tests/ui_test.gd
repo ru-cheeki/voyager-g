@@ -103,6 +103,43 @@ func _ready() -> void:
 		UI.close_modal()
 		if G.over: break
 	print("UI test done: cycle %d, %d ships, %d colonies, over=%s" % [G.cycle, G.ships.size(), Colonies.player_planets().size(), G.over])
+	# the clock: sub-cycles, timed construction, pausing
+	UI.close_modal()
+	Game.new_game()
+	State.set_difficulty("commander")
+	G = State.G
+	assert(Clock.paused)
+	for k in G.res: G.res[k] = 1e6
+	var b = null
+	for k in ["fusion", "mine", "harvester", "lab", "dome"]:
+		b = Colonies.best(k)
+		if b and b.why == "":
+			b.key = k
+			break
+	assert(b and b.why == "")
+	Game.sub_tick()  # now on sub-cycle 2 (index 1)
+	var c0: int = G.cycle
+	assert(Game.sub() == 1)
+	Colonies.build(b.ref, b.layer, b.key)
+	var site: Dictionary = Colonies.get_ref(b.ref).p.colony.build[-1]
+	assert(Colonies.ready_at(site) == [c0 + 3, 2])
+	var metal: float = G.res.metal
+	Game.sub_tick()
+	assert(G.res.metal == metal and G.cycle == c0)  # resources move only when a Cycle ends
+	while Game.tick_index() < site.due - 1: assert(Game.sub_tick())
+	assert(Colonies.get_ref(b.ref).p.colony.build.has(site))
+	Game.sub_tick()
+	assert(G.cycle == c0 + 3 and Game.sub() == 1 and not Colonies.get_ref(b.ref).p.colony.build.has(site))
+	# real time: 4 s per sub-cycle while running; focus loss pauses
+	Clock.resume()
+	var before := Game.tick_index()
+	for i in 17: Clock._process(0.25)
+	assert(Game.tick_index() == before + 1)
+	Clock._notification(NOTIFICATION_APPLICATION_FOCUS_OUT)
+	assert(Clock.paused)
+	for i in 40: Clock._process(0.25)
+	assert(Game.tick_index() == before + 1)
+	print("clock ok")
 	# a flat galaxy from an older save (no galaxy.depth, no z) loads, shows the 2D map and keeps growing flat
 	UI.close_modal()
 	Game.new_game()

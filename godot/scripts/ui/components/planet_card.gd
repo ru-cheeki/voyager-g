@@ -66,5 +66,5 @@ func _layers(p: Dictionary) -> void:
 		for k in p.colony[layer]:
 			if p.colony[layer][k]: parts.append("%s %d" % [D.buildings[k].name, p.colony[layer][k]])
 		for c in p.colony.get("build", []):
-			if c.layer == layer: parts.append("[color=#e0b050]⚒ %s (%d)[/color]" % [D.buildings[c.key].name, c.eta])
+			if c.layer == layer: parts.append("[color=#e0b050]⚒ %s (ready on %s)[/color]" % [D.buildings[c.key].name, Txt.ready_at(c)])
 		%Layers.add_child(Kit.rich("[color=#8a7f6a]%s %d/%d:[/color] %s" % [D.layers[layer], Colonies.slots_used(p, layer), Colonies.slots(p, layer), ", ".join(parts) if parts.size() else "—"]))

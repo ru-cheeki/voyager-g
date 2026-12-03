@@ -1,6 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://scripts/ui/shell/top_bar.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/shell/cycle_clock.tscn" id="2"]
 
 [node name="TopBar" type="PanelContainer"]
 theme_type_variation = &"BarPanel"
@@ -31,16 +32,5 @@ mouse_filter = 0
 tooltip_text = "You use more capacity than you have: all production runs at this rate."
 theme_type_variation = &"BadLabel"
 
-[node name="Cycle" type="Label" parent="Row"]
-unique_name_in_owner = true
+[node name="Clock" parent="Row" instance=ExtResource("2")]
 layout_mode = 2
-theme_type_variation = &"WarnLabel"
-theme_override_font_sizes/font_size = 22
-
-[node name="EndCycle" type="Button" parent="Row"]
-unique_name_in_owner = true
-layout_mode = 2
-text = "End Cycle ▶"
-tooltip_text = "Space / Enter"
-focus_mode = 0
-theme_override_font_sizes/font_size = 22
