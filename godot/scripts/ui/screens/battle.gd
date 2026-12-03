@@ -17,7 +17,7 @@ func _ready() -> void:
 		Battle.close()
 		State.save()
 		Game.changed.emit()
-		if not G.get("battle"): UI.go("overview"))
+		if not G.get("battle"): UI.go(UI.DEFAULT_SCREEN))
 
 # While the computer acts, redraw now and then so combat text appears and fades.
 func _process(delta: float) -> void:

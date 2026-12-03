@@ -4,6 +4,11 @@ Versions: MINOR for new features, PATCH for fixes and tweaks. The version shown 
 
 
 
+## 0.117.0 — 2026-12-03
+- **Godot port: the Hangar's fleets are the home view.** The game opens on the Hangar (Fleets tab) beside the star map, and goes back there after the tutorial and after a battle.
+- **Overview and Statistics use the whole window**: the star map is hidden on those two screens and comes back on every other one.
+- The Fleets tab's info line now wraps, so the Hangar fits beside the map.
+
 ## 0.116.0 — 2026-12-03
 - **Godot port: the solar system map is back, and it is where the Colonies are.** The browser game's solar system map (`js/sysmap.js`: the star's edge, planets to scale on their orbits, colony brackets, orbital stations, the trading post, habitability pips, guards at the jump point; pulsars, black holes, white dwarfs and hypergiants drawn specially) is ported as `scenes/star_map/system_map_view.tscn`.
 - **Star Map and Colonies are two screens again, sharing the selected system.** Select a system on the galaxy map: the **Star Map** panel shows it (star, owner, route, raids, survey, guards and defenses, attack, trade), without the planet list. Click **Colonies** (in the navigation or the panel): the solar system map of that system takes the galaxy's place on the left, with a ✦ Star Map button to go back, and the panel lists its planets: your colonies with buildings and construction per layer and yields, free worlds with Settle or a colony expedition, the system's projects, and a row of buttons to each system you hold. Clicking a planet on the map highlights and scrolls to its card (and clicking a card marks the planet on the map).

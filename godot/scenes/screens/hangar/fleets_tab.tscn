@@ -9,21 +9,21 @@ script = ExtResource("1")
 
 [node name="Top" type="HBoxContainer" parent="."]
 layout_mode = 2
-theme_override_constants/separation = 6
+theme_override_constants/separation = 8
 
 [node name="Info" type="Label" parent="Top"]
 unique_name_in_owner = true
 layout_mode = 2
+autowrap_mode = 3
 theme_type_variation = &"DimLabel"
-
-[node name="Spacer" type="Control" parent="Top"]
-layout_mode = 2
 size_flags_horizontal = 3
+custom_minimum_size = Vector2(120, 0)
 
 [node name="NewFleet" type="Button" parent="Top"]
 unique_name_in_owner = true
 layout_mode = 2
 text = "+ New fleet"
+size_flags_vertical = 0
 focus_mode = 0
 
 [node name="Fleets" type="VBoxContainer" parent="."]

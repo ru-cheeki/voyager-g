@@ -36,5 +36,6 @@ func finish() -> void:
 	UI.update_lock()
 	UI.cfg.set_value("tutorial", "done", true)
 	UI.save_cfg()
+	if not State.G.get("battle"): UI.go(UI.DEFAULT_SCREEN)  # back to the Hangar beside the star map
 	UI.refresh()
 	if UI.flow: UI.flow.next_step()

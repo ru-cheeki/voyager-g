@@ -6,7 +6,8 @@ signal redraw                          # the game changed: visible screens and b
 signal screen_changed(name: String)
 
 const CFG := "user://settings.cfg"
-var screen := "overview"
+const DEFAULT_SCREEN := "fleets"        # the Hangar (its Fleets tab) beside the star map
+var screen := DEFAULT_SCREEN
 var sel := {}                          # per-screen selection: map system, colony, hangar tab, chart preset …
 var cfg := ConfigFile.new()
 var dialogs: Node                      # shell/dialog_layer.gd
