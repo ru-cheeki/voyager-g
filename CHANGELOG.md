@@ -4,6 +4,9 @@ Versions: MINOR for new features, PATCH for fixes and tweaks. The version shown 
 
 
 
+## 0.119.1 — 2026-12-03
+- **3D star map: the view turns up and down through about 170°**, from 85° below the galactic plane to 85° above it (it was about 5° to 86° above), so you can look at the galaxy from underneath as well.
+
 ## 0.119.0 — 2026-12-03
 - **Godot port: Cycles run on their own.** A Cycle is now 4 **sub-cycles** of 4 seconds (`DATA.clock`). The top bar shows one little bar per sub-cycle: finished ones stay lit, the running one blinks once a second, the rest are dark. **▶ Play / Pause** (Space) starts and stops time; **End Cycle** (Enter) still ends the Cycle at once, letting its remaining sub-cycles pass.
 - **The game is paused when it loads**, and pauses itself when the window loses focus or the browser tab is hidden (you resume it yourself). Time also stands still during the tutorial, while a dialog is open, during a battle, before a difficulty is chosen and after the game is over.

@@ -25,7 +25,8 @@ var selected := -1:
 var target := Vector3.ZERO     # the point the camera turns around
 var _goal := Vector3.ZERO
 var yaw := 0.5
-var pitch := 0.8               # radians above the galactic plane
+var pitch := 0.8               # radians above the galactic plane (negative: below it)
+const PITCH_MAX := 1.4835         # 85°: turn from 85° below the plane to 85° above it
 var dist := 26.0
 var _stars := {}               # system id → star_light node
 var _dirty := true
@@ -190,7 +191,7 @@ func _gui_input(e: InputEvent) -> void:
 		_moved += e.relative.length()
 		if _drag == 2:
 			yaw -= e.relative.x * 0.008
-			pitch = clamp(pitch + e.relative.y * 0.006, 0.08, 1.5)
+			pitch = clamp(pitch + e.relative.y * 0.006, -PITCH_MAX, PITCH_MAX)
 		else:
 			_pan(e.relative)
 		accept_event()
