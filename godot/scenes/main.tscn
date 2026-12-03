@@ -5,25 +5,26 @@
 [ext_resource type="PackedScene" path="res://scenes/shell/nav_bar.tscn" id="3"]
 [ext_resource type="Script" path="res://scripts/ui/shell/workspace.gd" id="4"]
 [ext_resource type="PackedScene" path="res://scenes/star_map/star_map_view.tscn" id="5"]
-[ext_resource type="PackedScene" path="res://scenes/star_map/system_map_view.tscn" id="6"]
-[ext_resource type="Script" path="res://scripts/ui/shell/screen_host.gd" id="7"]
-[ext_resource type="PackedScene" path="res://scenes/screens/overview.tscn" id="8"]
-[ext_resource type="PackedScene" path="res://scenes/screens/map.tscn" id="9"]
-[ext_resource type="PackedScene" path="res://scenes/screens/colonies.tscn" id="10"]
-[ext_resource type="PackedScene" path="res://scenes/screens/buildings.tscn" id="11"]
-[ext_resource type="PackedScene" path="res://scenes/screens/research.tscn" id="12"]
-[ext_resource type="PackedScene" path="res://scenes/screens/hangar.tscn" id="13"]
-[ext_resource type="PackedScene" path="res://scenes/screens/battle.tscn" id="14"]
-[ext_resource type="PackedScene" path="res://scenes/screens/trade.tscn" id="15"]
-[ext_resource type="PackedScene" path="res://scenes/screens/stats.tscn" id="16"]
-[ext_resource type="PackedScene" path="res://scenes/screens/achievements.tscn" id="17"]
-[ext_resource type="PackedScene" path="res://scenes/screens/chronicle.tscn" id="18"]
-[ext_resource type="PackedScene" path="res://scenes/screens/settings.tscn" id="19"]
-[ext_resource type="Script" path="res://scripts/ui/shell/version_label.gd" id="20"]
-[ext_resource type="PackedScene" path="res://scenes/shell/toasts.tscn" id="21"]
-[ext_resource type="PackedScene" path="res://scenes/shell/tutorial_panel.tscn" id="22"]
-[ext_resource type="PackedScene" path="res://scenes/shell/dialog_layer.tscn" id="23"]
-[ext_resource type="Script" path="res://scripts/ui/game_flow.gd" id="24"]
+[ext_resource type="PackedScene" path="res://scenes/star_map/star_map_3d.tscn" id="6"]
+[ext_resource type="PackedScene" path="res://scenes/star_map/system_map_view.tscn" id="7"]
+[ext_resource type="Script" path="res://scripts/ui/shell/screen_host.gd" id="8"]
+[ext_resource type="PackedScene" path="res://scenes/screens/overview.tscn" id="9"]
+[ext_resource type="PackedScene" path="res://scenes/screens/map.tscn" id="10"]
+[ext_resource type="PackedScene" path="res://scenes/screens/colonies.tscn" id="11"]
+[ext_resource type="PackedScene" path="res://scenes/screens/buildings.tscn" id="12"]
+[ext_resource type="PackedScene" path="res://scenes/screens/research.tscn" id="13"]
+[ext_resource type="PackedScene" path="res://scenes/screens/hangar.tscn" id="14"]
+[ext_resource type="PackedScene" path="res://scenes/screens/battle.tscn" id="15"]
+[ext_resource type="PackedScene" path="res://scenes/screens/trade.tscn" id="16"]
+[ext_resource type="PackedScene" path="res://scenes/screens/stats.tscn" id="17"]
+[ext_resource type="PackedScene" path="res://scenes/screens/achievements.tscn" id="18"]
+[ext_resource type="PackedScene" path="res://scenes/screens/chronicle.tscn" id="19"]
+[ext_resource type="PackedScene" path="res://scenes/screens/settings.tscn" id="20"]
+[ext_resource type="Script" path="res://scripts/ui/shell/version_label.gd" id="21"]
+[ext_resource type="PackedScene" path="res://scenes/shell/toasts.tscn" id="22"]
+[ext_resource type="PackedScene" path="res://scenes/shell/tutorial_panel.tscn" id="23"]
+[ext_resource type="PackedScene" path="res://scenes/shell/dialog_layer.tscn" id="24"]
+[ext_resource type="Script" path="res://scripts/ui/game_flow.gd" id="25"]
 
 [node name="Main" type="Control"]
 layout_mode = 3
@@ -84,7 +85,17 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="SysMap" parent="Layout/Middle/Workspace/MapArea" instance=ExtResource("6")]
+[node name="Map3D" parent="Layout/Middle/Workspace/MapArea" instance=ExtResource("6")]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+visible = false
+
+[node name="SysMap" parent="Layout/Middle/Workspace/MapArea" instance=ExtResource("7")]
 unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 15
@@ -119,53 +130,53 @@ unique_name_in_owner = true
 layout_mode = 2
 theme_type_variation = &"BodyPanel"
 custom_minimum_size = Vector2(480, 0)
-script = ExtResource("7")
+script = ExtResource("8")
 
-[node name="overview" parent="Layout/Middle/Workspace/ScreenHost" instance=ExtResource("8")]
+[node name="overview" parent="Layout/Middle/Workspace/ScreenHost" instance=ExtResource("9")]
 layout_mode = 2
 visible = false
 
-[node name="map" parent="Layout/Middle/Workspace/ScreenHost" instance=ExtResource("9")]
+[node name="map" parent="Layout/Middle/Workspace/ScreenHost" instance=ExtResource("10")]
 layout_mode = 2
 visible = false
 
-[node name="colonies" parent="Layout/Middle/Workspace/ScreenHost" instance=ExtResource("10")]
+[node name="colonies" parent="Layout/Middle/Workspace/ScreenHost" instance=ExtResource("11")]
 layout_mode = 2
 visible = false
 
-[node name="buildings" parent="Layout/Middle/Workspace/ScreenHost" instance=ExtResource("11")]
+[node name="buildings" parent="Layout/Middle/Workspace/ScreenHost" instance=ExtResource("12")]
 layout_mode = 2
 visible = false
 
-[node name="research" parent="Layout/Middle/Workspace/ScreenHost" instance=ExtResource("12")]
+[node name="research" parent="Layout/Middle/Workspace/ScreenHost" instance=ExtResource("13")]
 layout_mode = 2
 visible = false
 
-[node name="fleets" parent="Layout/Middle/Workspace/ScreenHost" instance=ExtResource("13")]
+[node name="fleets" parent="Layout/Middle/Workspace/ScreenHost" instance=ExtResource("14")]
 layout_mode = 2
 visible = false
 
-[node name="battle" parent="Layout/Middle/Workspace/ScreenHost" instance=ExtResource("14")]
+[node name="battle" parent="Layout/Middle/Workspace/ScreenHost" instance=ExtResource("15")]
 layout_mode = 2
 visible = false
 
-[node name="trade" parent="Layout/Middle/Workspace/ScreenHost" instance=ExtResource("15")]
+[node name="trade" parent="Layout/Middle/Workspace/ScreenHost" instance=ExtResource("16")]
 layout_mode = 2
 visible = false
 
-[node name="stats" parent="Layout/Middle/Workspace/ScreenHost" instance=ExtResource("16")]
+[node name="stats" parent="Layout/Middle/Workspace/ScreenHost" instance=ExtResource("17")]
 layout_mode = 2
 visible = false
 
-[node name="achievements" parent="Layout/Middle/Workspace/ScreenHost" instance=ExtResource("17")]
+[node name="achievements" parent="Layout/Middle/Workspace/ScreenHost" instance=ExtResource("18")]
 layout_mode = 2
 visible = false
 
-[node name="log" parent="Layout/Middle/Workspace/ScreenHost" instance=ExtResource("18")]
+[node name="log" parent="Layout/Middle/Workspace/ScreenHost" instance=ExtResource("19")]
 layout_mode = 2
 visible = false
 
-[node name="settings" parent="Layout/Middle/Workspace/ScreenHost" instance=ExtResource("19")]
+[node name="settings" parent="Layout/Middle/Workspace/ScreenHost" instance=ExtResource("20")]
 layout_mode = 2
 visible = false
 
@@ -184,13 +195,13 @@ grow_horizontal = 0
 grow_vertical = 0
 mouse_filter = 2
 theme_type_variation = &"SmallDimLabel"
-script = ExtResource("20")
+script = ExtResource("21")
 
-[node name="Toasts" parent="." instance=ExtResource("21")]
+[node name="Toasts" parent="." instance=ExtResource("22")]
 
-[node name="Tutorial" parent="." instance=ExtResource("22")]
+[node name="Tutorial" parent="." instance=ExtResource("23")]
 
-[node name="Dialogs" parent="." instance=ExtResource("23")]
+[node name="Dialogs" parent="." instance=ExtResource("24")]
 
 [node name="GameFlow" type="Node" parent="."]
-script = ExtResource("24")
+script = ExtResource("25")

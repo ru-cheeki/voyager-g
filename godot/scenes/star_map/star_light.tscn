@@ -1,0 +1,91 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/star_map/star_light.gd" id="1"]
+
+[node name="StarLight" type="Node3D"]
+script = ExtResource("1")
+
+[node name="Light" type="OmniLight3D" parent="."]
+unique_name_in_owner = true
+shadow_enabled = false
+omni_attenuation = 1.4
+
+[node name="Core" type="MeshInstance3D" parent="."]
+unique_name_in_owner = true
+cast_shadow = 0
+
+[node name="Halo" type="MeshInstance3D" parent="."]
+unique_name_in_owner = true
+cast_shadow = 0
+
+[node name="Dust" type="MultiMeshInstance3D" parent="."]
+unique_name_in_owner = true
+cast_shadow = 0
+
+[node name="Ring" type="Sprite3D" parent="."]
+unique_name_in_owner = true
+pixel_size = 0.0007
+render_priority = 1
+billboard = 1
+fixed_size = true
+no_depth_test = true
+shaded = false
+double_sided = true
+
+[node name="Mark" type="Sprite3D" parent="."]
+unique_name_in_owner = true
+pixel_size = 0.001
+modulate = Color(1, 0.88, 0.63, 1)
+render_priority = 2
+billboard = 1
+fixed_size = true
+no_depth_test = true
+shaded = false
+double_sided = true
+
+[node name="Threat" type="Sprite3D" parent="."]
+unique_name_in_owner = true
+pixel_size = 0.0013
+modulate = Color(0.9, 0.3, 0.3, 1)
+render_priority = 2
+billboard = 1
+fixed_size = true
+no_depth_test = true
+shaded = false
+double_sided = true
+
+[node name="Name" type="Label3D" parent="."]
+unique_name_in_owner = true
+offset = Vector2(0, -26)
+billboard = 1
+fixed_size = true
+no_depth_test = true
+pixel_size = 0.0012
+font_size = 16
+outline_size = 6
+outline_modulate = Color(0, 0, 0, 0.85)
+
+[node name="Guard" type="Label3D" parent="."]
+unique_name_in_owner = true
+offset = Vector2(18, 14)
+modulate = Color(0.88, 0.42, 0.35, 1)
+billboard = 1
+fixed_size = true
+no_depth_test = true
+pixel_size = 0.0012
+font_size = 16
+outline_size = 6
+outline_modulate = Color(0, 0, 0, 0.85)
+
+[node name="Trade" type="Label3D" parent="."]
+unique_name_in_owner = true
+text = "⚖"
+offset = Vector2(-18, 14)
+modulate = Color(0.88, 0.69, 0.31, 1)
+billboard = 1
+fixed_size = true
+no_depth_test = true
+pixel_size = 0.0012
+font_size = 16
+outline_size = 6
+outline_modulate = Color(0, 0, 0, 0.85)

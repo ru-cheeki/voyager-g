@@ -20,7 +20,7 @@ func show_step(i: int) -> void:
 	if scr and (scr != "battle" or State.G.get("battle")): UI.go(scr)
 	%Title.text = st.title
 	%Step.text = "%d / %d" % [i + 1, steps.size()]
-	%Text.text = Kit.html_to_bb(st.text)
+	%Text.text = Kit.html_to_bb(st.get("text3d", st.text) if Galaxy.is_3d() else st.text)  # the 3D map has its own text
 	%Back.visible = i > 0
 	%Next.text = "Next ▶" if i < steps.size() - 1 else "Begin"
 	visible = true

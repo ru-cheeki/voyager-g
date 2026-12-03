@@ -60,6 +60,11 @@ gacha-like shipyard, and fleets fight turn-based card battles.
 - **Start:** only the home system is charted and only the capital is settled; neighbours show as "?".
 - The two alien empires start 520–680 units away in different directions, with a corridor of chunks to each.
 - **Danger** = distance from home ÷ the nearer alien distance. It scales pirate dens (§10.3).
+- **3D galaxy (Godot port):** new games make the galaxy a disc 280 units thick (`DATA.galaxy.depth`: systems lie up to
+  140 above or below the plane). Distances, danger and lanes are measured in 3D; extra lanes reach 130 units
+  (`extraLane3d`, so a system has about as many lanes as in a flat galaxy: ~2.9) and may not pass within 14 units of
+  another lane (`laneClearance`). The map is drawn in 3D: every star is a light that flickers by its size. Saves with a
+  flat galaxy keep it and its 2D map. The browser game's galaxy stays flat.
 - A **Red Hypergiant** is placed 2–3 jumps from home at the start, for show; it never appears at random.
 
 ### 4.2 Stars — **Decided**

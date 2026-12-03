@@ -45,19 +45,25 @@ func best_planet(s: Dictionary) -> int:
 	ps.sort_custom(func(a, b): return score.call(a) > score.call(b))
 	return ps[0].idx
 
+# 3D galaxies (new games in the Godot port) have a thickness, galaxy.depth; flat ones (older saves) have none and
+# their systems no z. Distances, lanes and danger are measured in 3D; for a flat galaxy z is 0 everywhere.
+func is_3d() -> bool: return G.has("galaxy") and float(G.galaxy.get("depth", 0)) > 0
+func pos(s: Dictionary) -> Vector3: return Vector3(s.x, s.y, s.get("z", 0))
+
 func chunk_of(x: float, y: float) -> Vector2i:
 	var C: float = D.galaxy.chunk
 	return Vector2i(floori(x / C), floori(y / C))
 
-func home_xy() -> Vector2:
-	if G.systems.size() > int(G.homeId): return Vector2(G.systems[G.homeId].x, G.systems[G.homeId].y)
-	return Vector2.ZERO
+func home_pos() -> Vector3:
+	if G.systems.size() > int(G.homeId): return pos(G.systems[G.homeId])
+	return Vector3.ZERO
 
 # Danger grows with distance from home (0 at home, about 1 at the alien homes).
-func danger(x: float, y: float) -> float:
-	return home_xy().distance_to(Vector2(x, y)) / float(D.galaxy.alienDistance[0])
+func danger(x: float, y: float, z: float = 0.0) -> float:
+	return home_pos().distance_to(Vector3(x, y, z)) / float(D.galaxy.alienDistance[0])
+func danger_of(s: Dictionary) -> float: return danger(s.x, s.y, s.get("z", 0))
 
-func new_system(x: float, y: float) -> Dictionary:
+func new_system(x: float, y: float, z: float = 0.0) -> Dictionary:
 	var weights := {}
 	for k in D.starClasses: weights[k] = D.starClasses[k].weight
 	var star := Planets.weighted(weights)
@@ -65,6 +71,7 @@ func new_system(x: float, y: float) -> Dictionary:
 	for n in G.galaxy.names: used[n] = true
 	var s := {"id": G.systems.size(), "name": make_name(used), "x": int(round(x)), "y": int(round(y)), "star": star,
 		"planets": make_planets(star), "lanes": [], "owner": null, "garrison": 0, "explored": false, "guard": null}
+	if is_3d(): s.z = int(round(z))
 	G.galaxy.names.append(s.name)
 	G.systems.append(s)
 	return s
@@ -75,14 +82,23 @@ func link(a: Dictionary, b: Dictionary) -> void:
 		b.lanes.append(a.id)
 
 func crosses_any(a: Dictionary, b: Dictionary) -> bool:
+	var deep := is_3d()
 	for c in G.systems:
-		if Vector2(c.x - a.x, c.y - a.y).length() >= 260: continue
+		if pos(c).distance_to(pos(a)) >= 260: continue
 		for n in c.lanes:
 			if n < c.id: continue
-			if segments_cross(a, b, c, G.systems[n]): return true
+			if deep:
+				if a.id in [c.id, n] or b.id in [c.id, n]: continue
+				if _segment_gap(pos(a), pos(b), pos(c), pos(G.systems[n])) < float(D.galaxy.laneClearance): return true
+			elif segments_cross(a, b, c, G.systems[n]): return true
 	return false
 
-func _dist(s: Dictionary, x: float, y: float) -> float: return Vector2(s.x - x, s.y - y).length()
+# Closest distance between two segments in space (lanes in 3D almost never cross; they may not pass too close).
+func _segment_gap(p1: Vector3, q1: Vector3, p2: Vector3, q2: Vector3) -> float:
+	var pts := Geometry3D.get_closest_points_between_segments(p1, q1, p2, q2)
+	return pts[0].distance_to(pts[1])
+
+func _dist(s: Dictionary, x: float, y: float, z: float = 0.0) -> float: return pos(s).distance_to(Vector3(x, y, z))
 
 # Generate one chunk: a few systems, spaced apart, each linked to the nearest older system (so the galaxy always
 # stays connected) and to a neighbour or two more; pirate dens scaled by distance from home.
@@ -99,20 +115,21 @@ func ensure_chunk(cx: int, cy: int) -> Array:
 		tries += 1
 		var x := (cx + U.rand(0.08, 0.92)) * C
 		var y := (cy + U.rand(0.08, 0.92)) * C
-		if G.systems.any(func(s): return _dist(s, x, y) < g.minDist): continue
+		var z: float = U.rand(-1, 1) * float(G.galaxy.depth) if is_3d() else 0.0
+		if G.systems.any(func(s): return _dist(s, x, y, z) < g.minDist): continue
 		var older: Array = G.systems.duplicate()
-		var s := new_system(x, y)
+		var s := new_system(x, y, z)
 		made.append(s)
 		if older.size():
-			older.sort_custom(func(a, b): return _dist(a, x, y) < _dist(b, x, y))
+			older.sort_custom(func(a, b): return _dist(a, x, y, z) < _dist(b, x, y, z))
 			link(s, older[0])
 			for t in older.slice(1, 4):
-				if _dist(t, x, y) < g.extraLane and randf() < 0.45 and not crosses_any(s, t): link(s, t)
+				if _dist(t, x, y, z) < (g.extraLane3d if is_3d() else g.extraLane) and randf() < 0.45 and not crosses_any(s, t): link(s, t)
 		populate(s)
 	return made
 
 func populate(s: Dictionary) -> void:
-	var d := danger(s.x, s.y)
+	var d := danger_of(s)
 	var g: Dictionary = D.galaxy
 	if G.get("homeId") == null or d < g.lairFrom: return
 	if randf() > min(g.lairMax, g.lairChance * (d - g.lairFrom + 0.3)): return
@@ -154,17 +171,17 @@ func corridor(x0: float, y0: float, x1: float, y1: float) -> void:
 
 func generate() -> Array:
 	G.systems = []
-	G.galaxy = {"chunks": {}, "names": []}
+	G.galaxy = {"chunks": {}, "names": [], "depth": D.galaxy.get("depth", 0)}  # new galaxies are 3D
 	var R: int = int(D.galaxy.growRadius)
 	for dy in range(-R, R + 1):
 		for dx in range(-R, R + 1): ensure_chunk(dx, dy)
 	return G.systems
 
-func _nearest(x: float, y: float, ok: Callable) -> Dictionary:
+func _nearest(x: float, y: float, ok: Callable, z: float = 0.0) -> Dictionary:
 	var best = null
 	for s in G.systems:
 		if not ok.call(s): continue
-		if best == null or _dist(s, x, y) < _dist(best, x, y): best = s
+		if best == null or _dist(s, x, y, z) < _dist(best, x, y, z): best = s
 	return best
 
 # Place the player and the AI empires as far apart as possible.
@@ -187,7 +204,7 @@ func place_starts() -> void:
 
 	# One system next door always holds a rich Rare deposit: a Scorched Rock with a stable crust.
 	var nxt: Array = U.shuffle(home.lanes.map(func(id): return S[id]).filter(func(s): return not s.owner))
-	var dep_sys = nxt[0] if nxt.size() else _nearest(home.x, home.y, func(s): return s.id != home.id)
+	var dep_sys = nxt[0] if nxt.size() else _nearest(home.x, home.y, func(s): return s.id != home.id, home.get("z", 0))
 	if dep_sys:
 		var rock := Planets.make(dep_sys.planets.size(), "silicate", "average", "hot", 3, dep_sys.star)
 		rock.deposit = "rare"
@@ -206,11 +223,12 @@ func place_starts() -> void:
 		var dist := U.rand(g.alienDistance[0], g.alienDistance[1])
 		var tx: float = home.x + cos(ang) * dist
 		var ty: float = home.y + sin(ang) * dist
+		var tz: float = U.rand(-0.6, 0.6) * float(G.galaxy.depth) if is_3d() else 0.0  # above or below the plane
 		corridor(home.x, home.y, tx, ty)
 		var c := chunk_of(tx, ty)
 		for dy in range(-1, 2):
 			for dx in range(-1, 2): ensure_chunk(c.x + dx, c.y + dy)
-		var h := _nearest(tx, ty, func(s): return s.id != home.id and not homes.has(s.id))
+		var h := _nearest(tx, ty, func(s): return s.id != home.id and not homes.has(s.id), tz)
 		h.guard = null
 		for n in h.lanes: G.systems[n].guard = null
 		Colonies.found(h.id, best_planet(h), id, {"bastion": 1})

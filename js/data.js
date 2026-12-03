@@ -563,6 +563,12 @@ DATA.galaxy = {
   alienDistance: [520, 680], // how far out the two alien empires lie from home
   lairFrom: 0.3,           // pirate dens start at this danger (distance from home / alienDistance[0])
   lairChance: 0.22, lairMax: 0.4,
+  // Godot port only (the browser game ignores these): new galaxies are a disc this many units thick on either side of
+  // the plane, so systems also lie above and below each other. Distances, lanes and danger are then measured in 3D,
+  // and two lanes may not pass closer than laneClearance to each other. Saves from before (no galaxy.depth) stay flat.
+  depth: 140,
+  extraLane3d: 130,       // extraLane in a 3D galaxy (neighbours are farther apart in space)
+  laneClearance: 14,
 };
 
 DATA.config = {
@@ -590,7 +596,9 @@ DATA.tutorial = [
   },
   {
     screen: 'map', target: '#mapcanvas', title: 'The Star Map',
-    text: 'Your home system has bright brackets around it. Drag to look around; scroll or pinch to zoom. The buttons on the right zoom, jump home (⌂) and centre on the selected system; the minimap in the corner shows all you have charted.<br><br>A <b>?</b> is a system no one has charted. The galaxy has no edge: it grows as you explore.'
+    text: 'Your home system has bright brackets around it. Drag to look around; scroll or pinch to zoom. The buttons on the right zoom, jump home (⌂) and centre on the selected system; the minimap in the corner shows all you have charted.<br><br>A <b>?</b> is a system no one has charted. The galaxy has no edge: it grows as you explore.',
+    // Godot port, 3D galaxy (the browser game ignores this)
+    text3d: 'Your home system has bright rings around it. The galaxy is a thick disc: stars lie above and below each other, and a thin line drops from each to the galactic plane. Drag to move, right-drag (or Shift+drag) to turn the view, scroll or pinch to zoom. Every star is a light of its own colour; big stars pulse slowly, small ones twinkle.<br><br>A <b>?</b> is a system no one has charted. The galaxy has no edge: it grows as you explore.'
   },
   {
     screen: 'map', prepare: 'uncharted', target: '.mapscreen .side', title: 'Explore and expand',

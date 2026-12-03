@@ -65,7 +65,7 @@ func _ready() -> void:
 			UI.go("colonies", s.id)
 			if s.planets.size(): UI.select_planet(s.planets[-1].idx)
 			await get_tree().process_frame
-		var map: Control = ui.find_child("Map", true, false)
+		var map: Control = ui.find_child("Workspace", true, false).galaxy()
 		var pick: int = G.systems[i % G.systems.size()].id
 		map.picked.emit(pick)  # a click on the always-visible star map opens that system
 		await get_tree().process_frame
@@ -103,4 +103,31 @@ func _ready() -> void:
 		UI.close_modal()
 		if G.over: break
 	print("UI test done: cycle %d, %d ships, %d colonies, over=%s" % [G.cycle, G.ships.size(), Colonies.player_planets().size(), G.over])
+	# a flat galaxy from an older save (no galaxy.depth, no z) loads, shows the 2D map and keeps growing flat
+	UI.close_modal()
+	Game.new_game()
+	assert(Galaxy.is_3d() and State.G.systems.all(func(s): return s.has("z")))
+	UI.go("map")
+	await get_tree().process_frame
+	await get_tree().process_frame
+	assert(ui.find_child("Map3D", true, false).visible and not ui.find_child("Map", true, false).visible)
+	State.G.galaxy.erase("depth")
+	for s in State.G.systems: s.erase("z")
+	State.save()
+	assert(State.load_game())
+	UI.close_modal()
+	Game.changed.emit()
+	await get_tree().process_frame
+	await get_tree().process_frame
+	assert(not Galaxy.is_3d() and ui.find_child("Map", true, false).visible and not ui.find_child("Map3D", true, false).visible)
+	G = State.G
+	for i in 8:
+		for s in G.systems:
+			if not s.explored and Missions.survey_blocker(s.id) == "": Missions.survey(s.id)
+		Game.end_cycle()
+		UI.close_modal()
+		if G.get("battle"): Battle.resolve()
+		await get_tree().process_frame
+	assert(not G.systems.any(func(s): return s.has("z")))
+	print("flat galaxy ok: %d systems, %d charted" % [G.systems.size(), G.systems.filter(func(s): return s.explored).size()])
 	get_tree().quit()
