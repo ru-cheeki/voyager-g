@@ -62,6 +62,8 @@ tools/faces/      Face Workshop: build officer portraits from parts (open index.
 tools/playtest/   playtest bot: plays whole games headless and reports per difficulty
 js/faces.js       modular face portraits (officers)
 js/sfx.js         sound effects: synthesised, or recorded files in assets/sfx/
+godot/            Godot 4.7 port of the game (GDScript, web export); see godot/README.md
+tools/godot/      export_data.js: copies js/data.js into godot/data/data.json; subset_symbols.py: the icon font
 js/tracks.js      the soundtrack's tracks
 js/voice.js       ship's computer voice engine
 js/voicelines.js  voice lines and their triggers
